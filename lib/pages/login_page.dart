@@ -34,13 +34,13 @@ class _LoginPageState extends State<LoginPage> {
   final List<Map<String, String>> _rolePresets = [
     {
       'title': 'Siswa Aktif',
-      'nisn': '0054321987',
-      'pass': 'siswa123',
+      'nisn': '',
+      'pass': '',
     },
     {
       'title': 'Alumni',
-      'nisn': '0067890123',
-      'pass': 'alumni123',
+      'nisn': '',
+      'pass': '',
     },
     {
       'title': 'Manual / Kustom',
@@ -322,7 +322,7 @@ class _LoginPageState extends State<LoginPage> {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                'SMK NEGERI 1 TELADAN',
+                                'SMK NEGERI 1 LIWA',
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,

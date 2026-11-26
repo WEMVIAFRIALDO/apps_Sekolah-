@@ -43,7 +43,7 @@ def draw_web_sidebar(draw, active_menu="Dashboard", is_guru=False):
     draw.rectangle([18, 52, 46, 80], fill=(30, 58, 95))
     draw.text((26, 56), "S", font=get_font(FONT_UI_BOLD, 18), fill=(255, 255, 255))
     draw.text((54, 54), "SALUT ADMIN", font=get_font(FONT_UI_BOLD, 12), fill=(15, 23, 42))
-    draw.text((54, 69), "SMK Negeri 1 Teladan", font=get_font(FONT_UI, 9), fill=(100, 116, 139))
+    draw.text((54, 69), "SMK Negeri 1 Liwa", font=get_font(FONT_UI, 9), fill=(100, 116, 139))
     draw.line([0, 94, 210, 94], fill=(226, 232, 240), width=1)
     
     if not is_guru:

@@ -34,7 +34,7 @@ if errorlevel 1 (
     echo       Penjadwal sudah berjalan.
 )
 
-echo [4/4] Membuka Web Admin...
+echo [4/4] Membuka beranda SALUT (tombol Masuk menuju login admin/guru)...
 start "" "%WEB_ADMIN%"
 
 echo Selesai. Tutup jendela "SALUT Backend" dan "SALUT Scheduler" untuk menghentikan layanan.

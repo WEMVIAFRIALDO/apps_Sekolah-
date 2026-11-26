@@ -84,6 +84,11 @@ class AuthController extends Controller
     {
         try {
             $newToken = JWTAuth::refresh(JWTAuth::getToken());
+            $user = JWTAuth::setToken($newToken)->toUser();
+            if (!$user || !$user->is_active) {
+                JWTAuth::invalidate($newToken);
+                return response()->json(['message' => 'Akun tidak aktif. Hubungi Admin sekolah.'], 401);
+            }
             return response()->json(['token' => $newToken]);
         } catch (JWTException $e) {
             return response()->json(['message' => 'Token tidak bisa diperbarui.'], 401);

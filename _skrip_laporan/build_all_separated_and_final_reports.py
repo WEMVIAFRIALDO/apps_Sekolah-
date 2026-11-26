@@ -936,7 +936,7 @@ def build_laporan_akhir_lengkap():
     )
     add_bullet(doc, "Keberhasilan Integrasi Multi-Platform", "Sistem SALUT sukses menghubungkan Backend RESTful API Laravel 12, basis data MySQL, Web Admin panel, dan aplikasi mobile Flutter dalam satu ekosistem client-server terpadu.");
     add_bullet(doc, "Implementasi Konsep Dynamic UI Rendering", "Aplikasi mobile berhasil melakukan transformasi antarmuka secara adaptif berdasarkan peran pengguna (Siswa Aktif vs Alumni) yang dienkapsulasi dalam token JWT.");
-    add_bullet(doc, "Relevansi dengan Ekosistem Kejuruan SMK", "Penyediaan modul Portofolio Capaian Keahlian (SKPI) dan Tracer Study memberikan solusi konkret bagi SMK Negeri 1 Teladan dalam merekam kompetensi siswa dan memantau keterserapan kerja lulusan.");
+    add_bullet(doc, "Relevansi dengan Ekosistem Kejuruan SMK", "Penyediaan modul Portofolio Capaian Keahlian (SKPI) dan Tracer Study memberikan solusi konkret bagi SMK Negeri 1 Liwa dalam merekam kompetensi siswa dan memantau keterserapan kerja lulusan.");
     add_bullet(doc, "Efisiensi Melalui Otomatisasi Sistem", "Pemanfaatan scheduled cron job command salut:promote-alumni dan Push Notification FCM secara efektif menghilangkan proses manual pemindahan status kelulusan ratusan siswa.");
     add_bullet(doc, "Kesiapan Operasional Standalone", "Aplikasi Flutter berhasil di-compile ke format rilis resmi standalone APK (54.6 MB) dan terpasang sempurna pada perangkat fisik HP Samsung Galaxy A25 5G dengan kinerja 100% lancar.");
 

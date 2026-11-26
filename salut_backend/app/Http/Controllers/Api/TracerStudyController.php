@@ -27,6 +27,10 @@ class TracerStudyController extends Controller
     public function store(Request $request): JsonResponse
     {
         $user = JWTAuth::user();
+        // Tracer study adalah kabar SETELAH lulus: hanya alumni, agar rekap sekolah tidak tercemar
+        if (!$user->isAlumni()) {
+            return response()->json(['message' => 'Tracer study hanya untuk alumni.'], 403);
+        }
 
         $validated = $request->validate([
             'status'       => 'required|string|max:100',

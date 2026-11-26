@@ -74,6 +74,8 @@ class RaporController extends Controller
             return response()->json(['message' => 'Akses ditolak.'], 403);
         }
 
+        User::where('role', 'siswa')->findOrFail($id); // tujuan harus akun siswa yang ada
+
         $validated = $request->validate([
             'semester'      => 'required|integer|min:1|max:6',
             'average_score' => 'required|numeric|min:0|max:100',
@@ -85,7 +87,7 @@ class RaporController extends Controller
             ['user_id' => $id, 'semester' => $validated['semester']],
             [
                 'average_score' => $validated['average_score'],
-                'rank'          => $validated['rank'],
+                'rank'          => $validated['rank'] ?? null,
                 'academic_year' => $validated['academic_year'],
                 'status'        => 'Tervalidasi',
                 'input_by'      => $guru->id,

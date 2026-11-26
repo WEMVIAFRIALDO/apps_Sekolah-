@@ -9,7 +9,9 @@ use App\Models\SkillCompetency;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 use Tymon\JWTAuth\Facades\JWTAuth;
 
 /** Endpoint khusus Admin dan Guru */
@@ -29,7 +31,11 @@ class AdminController extends Controller
         $query = User::query()->orderBy('name');
 
         // Filter role
+        $bolehDilihat = $caller->isAdmin() ? ['siswa', 'alumni', 'guru', 'admin'] : ['siswa', 'alumni', 'guru'];
         if ($request->filled('role')) {
+            if (!in_array($request->role, $bolehDilihat, true)) {
+                return response()->json(['message' => 'Filter role tidak dikenal.'], 422);
+            }
             $query->where('role', $request->role);
         } else {
             // Default: tampilkan siswa, alumni, guru (bukan admin)
@@ -55,7 +61,7 @@ class AdminController extends Controller
             });
         }
 
-        $perPage = (int) $request->get('per_page', 50);
+        $perPage = min(max((int) $request->get('per_page', 50), 1), 200);
         $paginated = $query->select(
             'id','name','nisn','role','phone','class_name','angkatan','graduation_date','is_active','created_at'
         )->paginate($perPage);
@@ -125,25 +131,13 @@ class AdminController extends Controller
             $query->whereHas('user', fn($u) => $u->where('angkatan', $request->angkatan));
         }
 
-        $rows = $query->get();
-        $csv  = "No,Nama,NISN,Angkatan,Kelas,Status Pasca-Lulus,Instansi,Kota,Jabatan/Prodi,Tahun Masuk\n";
-
-        foreach ($rows as $i => $r) {
+        $rows = [['No', 'Nama', 'NISN', 'Angkatan', 'Kelas', 'Status Pasca-Lulus', 'Instansi', 'Kota', 'Jabatan/Prodi', 'Tahun Masuk']];
+        foreach ($query->get() as $i => $r) {
             $u = $r->user;
-            $detail = $r->jabatan ?? $r->prodi ?? '-';
-            $csv .= implode(',', [
-                $i + 1,
-                '"' . ($u->name ?? '-') . '"',
-                $u->nisn ?? '-',
-                $u->angkatan ?? '-',
-                '"' . ($u->class_name ?? '-') . '"',
-                '"' . $r->status . '"',
-                '"' . ($r->nama_instansi ?? '-') . '"',
-                '"' . ($r->kota ?? '-') . '"',
-                '"' . $detail . '"',
-                $r->tahun_masuk ?? '-',
-            ]) . "\n";
+            $rows[] = [$i + 1, $u->name ?? '-', self::teks($u->nisn), $u->angkatan ?? '-', $u->class_name ?? '-', $r->status,
+                       $r->nama_instansi ?? '-', $r->kota ?? '-', $r->jabatan ?? $r->prodi ?? '-', $r->tahun_masuk ?? '-'];
         }
+        $csv = self::csv($rows);
 
         $filename = 'Tracer_Study_SALUT_' . date('Y-m-d') . '.csv';
         return response($csv, 200, [
@@ -156,35 +150,98 @@ class AdminController extends Controller
      * GET /api/admin/alumni/export — Export CSV data seluruh alumni
      * Digunakan oleh tombol "Export Alumni CSV" di students.html
      */
-    public function exportAlumni(): Response
+    /** Tahun lulus alumni: tahun tanggal lulus, atau angkatan bila tanggal lulus kosong. */
+    private static function tahunLulus(User $u): ?int
     {
-        $caller = JWTAuth::user();
-        if (!$caller->isAdmin()) {
-            abort(403, 'Hanya Admin.');
-        }
+        return $u->graduation_date?->year ?? ($u->angkatan ? (int) $u->angkatan : null);
+    }
 
-        $rows = User::where('role', 'alumni')->orderBy('angkatan', 'desc')->orderBy('name')->get();
-        $csv  = "No,Nama,NISN,Email,No. HP,Kelas,Jurusan,Angkatan,Tanggal Lulus\n";
+    /** Kelompok status tracer study untuk rekap (sama dengan ringkasan di halaman Tracer). */
+    private static function kelompokTracer(?string $status): string
+    {
+        if ($status === null) return 'Belum mengisi';
+        if (str_starts_with($status, 'Kuliah')) return 'Kuliah';
+        return in_array($status, ['Bekerja', 'Wirausaha', 'Mencari Kerja'], true) ? $status : 'Lainnya';
+    }
 
-        foreach ($rows as $i => $u) {
-            $csv .= implode(',', [
-                $i + 1,
-                '"' . $u->name . '"',
-                $u->nisn,
-                $u->email ?? '-',
-                $u->phone ?? '-',
-                '"' . ($u->class_name ?? '-') . '"',
-                '"' . ($u->jurusan ?? '-') . '"',
-                $u->angkatan ?? '-',
-                $u->graduation_date?->format('Y-m-d') ?? '-',
-            ]) . "\n";
-        }
+    private function hanyaAdmin(): void
+    {
+        if (!JWTAuth::user()->isAdmin()) abort(403, 'Hanya Admin.');
+    }
 
-        $filename = 'Data_Alumni_SALUT_' . date('Y-m-d') . '.csv';
-        return response($csv, 200, [
+    private static function unduhCsv(array $rows, string $nama): Response
+    {
+        return response(self::csv($rows), 200, [
             'Content-Type'        => 'text/csv; charset=UTF-8',
-            'Content-Disposition' => "attachment; filename={$filename}",
+            'Content-Disposition' => "attachment; filename={$nama}",
         ]);
+    }
+
+    /** GET /api/admin/alumni/tahun-lulus — daftar tahun lulus + jumlah alumni (untuk pilihan di Web Admin) */
+    public function tahunLulusAlumni(): JsonResponse
+    {
+        $this->hanyaAdmin();
+        $per = User::where('role', 'alumni')->get()->groupBy(fn ($u) => self::tahunLulus($u) ?? 0)
+            ->map->count()->sortKeysDesc();
+        return response()->json(['success' => true, 'data' => $per->map(fn ($n, $t) => ['tahun' => $t ?: null, 'jumlah' => $n])->values()]);
+    }
+
+    /**
+     * GET /api/admin/alumni/export?tahun=2025 — data alumni, dikelompokkan per tahun lulus lalu jurusan.
+     * Dipakai sekolah untuk arsip akreditasi & melihat sebaran lulusan (termasuk status tracer study).
+     */
+    public function exportAlumni(Request $request): Response
+    {
+        $this->hanyaAdmin();
+        $request->validate(['tahun' => 'nullable|digits:4']);
+        $tahun = $request->query('tahun') ? (int) $request->query('tahun') : null;
+
+        $alumni = User::where('role', 'alumni')->with('tracerStudy')->get()
+            ->filter(fn ($u) => !$tahun || self::tahunLulus($u) === $tahun)
+            ->sortBy([fn ($a, $b) => (self::tahunLulus($b) ?? 0) <=> (self::tahunLulus($a) ?? 0), ['jurusan', 'asc'], ['name', 'asc']])
+            ->values();
+
+        $rows = [['No', 'Tahun Lulus', 'Nama', 'NISN', 'Jurusan', 'Kelas', 'Tanggal Lulus', 'Email', 'No. HP',
+                  'Status Tracer Study', 'Instansi / Kampus', 'Jabatan / Prodi', 'Kota']];
+        foreach ($alumni as $i => $u) {
+            $t = $u->tracerStudy;
+            $rows[] = [$i + 1, self::tahunLulus($u) ?? '-', $u->name, self::teks($u->nisn), $u->jurusan ?? '-', $u->class_name ?? '-',
+                       $u->graduation_date?->format('Y-m-d') ?? '-', $u->email ?? '-', $u->phone ?? '-',
+                       $t->status ?? 'Belum mengisi', $t->nama_instansi ?? $t->nama_kampus ?? '-',
+                       $t->jabatan ?? $t->prodi ?? $t->nama_prodi ?? '-', $t->kota ?? '-'];
+        }
+        return self::unduhCsv($rows, 'Data_Alumni_' . ($tahun ? "Lulus_{$tahun}_" : 'Semua_') . date('Y-m-d') . '.csv');
+    }
+
+    /**
+     * GET /api/admin/alumni/rekap-export — rekap per tahun lulus untuk akreditasi:
+     * jumlah alumni, per jurusan, sebaran tracer study, dan persentase alumni yang sudah mengisi tracer.
+     */
+    public function rekapAlumniExport(): Response
+    {
+        $this->hanyaAdmin();
+        $jurusan = ['TKJ', 'RPL', 'Multimedia'];
+        $tracer  = ['Bekerja', 'Kuliah', 'Wirausaha', 'Mencari Kerja', 'Lainnya', 'Belum mengisi'];
+        $kepala = array_merge(['Tahun Lulus', 'Jumlah Alumni'], $jurusan, ['Jurusan Lain'], $tracer, ['% Sudah Mengisi Tracer']);
+
+        $hitung = function ($grup) use ($jurusan, $tracer) {
+            $n = $grup->count();
+            $baris = [$n];
+            foreach ($jurusan as $j) $baris[] = $grup->where('jurusan', $j)->count();
+            $baris[] = $grup->whereNotIn('jurusan', $jurusan)->count();
+            $per = $grup->countBy(fn ($u) => self::kelompokTracer($u->tracerStudy?->status));
+            foreach ($tracer as $k) $baris[] = $per[$k] ?? 0;
+            $baris[] = $n ? round(($n - ($per['Belum mengisi'] ?? 0)) / $n * 100, 1) . '%' : '0%';
+            return $baris;
+        };
+
+        $alumni = User::where('role', 'alumni')->with('tracerStudy')->get();
+        $rows = [$kepala];
+        foreach ($alumni->groupBy(fn ($u) => self::tahunLulus($u) ?? 0)->sortKeysDesc() as $t => $grup) {
+            $rows[] = array_merge([$t ?: 'Tidak diketahui'], $hitung($grup));
+        }
+        $rows[] = array_merge(['TOTAL'], $hitung($alumni));
+        return self::unduhCsv($rows, 'Rekap_Alumni_per_Tahun_Lulus_' . date('Y-m-d') . '.csv');
     }
 
     /** GET /api/admin/achievements — Semua prestasi (untuk validasi Guru) */
@@ -257,10 +314,11 @@ class AdminController extends Controller
 
         $user = User::create([
             ...$validated,
+            'jurusan'  => self::jurusanDariKelas($validated['class_name'] ?? null),
             // Kolom email NOT NULL: bila dikosongkan, isi otomatis dengan {nisn}@salut.sch.id
             'email'    => $validated['email'] ?? "{$validated['nisn']}@salut.sch.id",
             'password' => Hash::make($validated['password']),
-            'school'   => 'SMA Negeri 1 Teladan',
+            'school'   => 'SMK Negeri 1 Liwa',
         ]);
 
         return response()->json([
@@ -284,54 +342,99 @@ class AdminController extends Controller
             'file' => 'required|file|mimes:csv,txt|max:2048',
         ]);
 
-        $file = $request->file('file');
-        $handle = fopen($file->getRealPath(), 'r');
-        
-        $header = fgetcsv($handle); // Lewati header
-        $importedCount = 0;
-        $accounts = []; // akun yang dibuat + kata sandi sementara (ditampilkan sekali ke admin)
+        $handle = fopen($request->file('file')->getRealPath(), 'r');
+        fgetcsv($handle); // lewati header
+        $accounts = [];   // akun yang dibuat + kata sandi sementara (ditampilkan sekali ke admin)
+        $skipped  = [];   // baris yang dilewati beserta alasannya
+        $baris = 1;
 
-        while (($row = fgetcsv($handle)) !== false) {
-            // Asumsi kolom CSV: Nama, NISN, Email, Role, Class, Angkatan, Phone
-            if (count($row) < 7) continue;
+        DB::transaction(function () use ($handle, &$accounts, &$skipped, &$baris) {
+            $nisnDiFile = [];
+            while (($row = fgetcsv($handle)) !== false) {
+                $baris++;
+                // Kolom CSV: Nama, NISN, Email, Role, Kelas, Angkatan, No HP
+                if (count(array_filter($row, fn ($v) => trim((string) $v) !== '')) === 0) continue; // baris kosong
+                if (count($row) < 7) { $skipped[] = "Baris $baris: kolom kurang dari 7."; continue; }
+                $data = [
+                    'name'       => trim($row[0]),
+                    'nisn'       => trim($row[1]),
+                    'email'      => trim($row[2]) ?: null,
+                    'role'       => strtolower(trim($row[3])) ?: 'siswa',
+                    'class_name' => trim($row[4]) ?: null,
+                    'angkatan'   => trim($row[5]) ?: null,
+                    'phone'      => trim($row[6]) ?: null,
+                ];
+                $v = Validator::make($data, [
+                    'name'       => 'required|string|max:100',
+                    'nisn'       => 'required|digits:10|unique:users,nisn',
+                    'email'      => 'nullable|email|unique:users,email',
+                    'role'       => 'required|in:siswa,alumni,guru', // akun admin tidak boleh dibuat lewat CSV
+                    'class_name' => 'nullable|string|max:20',
+                    'angkatan'   => 'nullable|digits:4',
+                    'phone'      => 'nullable|string|max:20',
+                ]);
+                if ($v->fails() || isset($nisnDiFile[$data['nisn']])) {
+                    $skipped[] = "Baris $baris: " . ($v->fails() ? $v->errors()->first() : 'NISN dobel di dalam file.');
+                    continue;
+                }
+                $nisnDiFile[$data['nisn']] = true;
 
-            $nisn = trim($row[1]);
-            if (empty($nisn) || User::where('nisn', $nisn)->exists()) {
-                continue; // Skip kalau NISN kosong atau sudah ada
+                $tempPassword = $this->generateTempPassword();
+                $user = User::create([
+                    ...$data,
+                    // Kolom email NOT NULL: bila kosong, isi otomatis dengan {nisn}@salut.sch.id
+                    'email'    => $data['email'] ?? "{$data['nisn']}@salut.sch.id",
+                    'password' => Hash::make($tempPassword), // acak per akun; hanya hash yang disimpan
+                    'jurusan'  => self::jurusanDariKelas($data['class_name']),
+                    'school'   => 'SMK Negeri 1 Liwa',
+                ]);
+                $accounts[] = ['name' => $user->name, 'nisn' => $user->nisn, 'email' => $user->email, 'role' => $user->role, 'password' => $tempPassword];
             }
-
-            $tempPassword = $this->generateTempPassword();
-
-            $user = User::create([
-                'name'       => trim($row[0]),
-                'nisn'       => $nisn,
-                // Kolom email NOT NULL: bila kosong, isi otomatis dengan {nisn}@salut.sch.id
-                'email'      => trim($row[2]) ?: "{$nisn}@salut.sch.id",
-                'password'   => Hash::make($tempPassword), // acak per akun; hanya hash yang disimpan
-                'role'       => strtolower(trim($row[3])) ?: 'siswa',
-                'class_name' => trim($row[4]) ?: null,
-                'angkatan'   => trim($row[5]) ?: null,
-                'phone'      => trim($row[6]) ?: null,
-                'school'     => 'SMA Negeri 1 Teladan',
-            ]);
-            $importedCount++;
-
-            $accounts[] = [
-                'name'     => $user->name,
-                'nisn'     => $user->nisn,
-                'email'    => $user->email,
-                'role'     => $user->role,
-                'password' => $tempPassword,
-            ];
-        }
+        });
         fclose($handle);
+        $importedCount = count($accounts);
 
         // Berisi kata sandi sementara: jangan biarkan perantara menyimpan respons ini.
         return response()->json([
             'success'  => true,
-            'message'  => "Berhasil mengimpor $importedCount data siswa.",
+            'message'  => "Berhasil mengimpor $importedCount data." . ($skipped ? ' ' . count($skipped) . ' baris dilewati.' : ''),
             'accounts' => $accounts,
+            'skipped'  => $skipped,
         ])->header('Cache-Control', 'no-store');
+    }
+
+    /** Jurusan dari nama kelas, mis. "XII TKJ 1" -> "TKJ". Null bila tidak dikenali. */
+    private static function jurusanDariKelas(?string $kelas): ?string
+    {
+        if (!$kelas) return null;
+        foreach (['TKJ' => '/\bTKJ\b/i', 'RPL' => '/\bRPL\b/i', 'Multimedia' => '/\b(MM|Multimedia)\b/i'] as $j => $pola) {
+            if (preg_match($pola, $kelas)) return $j;
+        }
+        return null;
+    }
+
+    /** Angka berawalan nol (NISN) ditulis ="..." supaya Excel tidak membuang nol di depan. */
+    private static function teks(?string $angka): string
+    {
+        return $angka !== null && preg_match('/^\d+$/', $angka) ? '="' . $angka . '"' : ($angka ?? '-');
+    }
+
+    /** Ubah baris data menjadi teks CSV: kutip & tanda petik di-escape, isian berawalan = + - @ diberi ' agar tidak dijalankan Excel. */
+    private static function csv(array $rows): string
+    {
+        $out = fopen('php://temp', 'r+');
+        foreach ($rows as $row) {
+            fputcsv($out, array_map(function ($v) {
+                $v = (string) ($v ?? '-');
+                if (preg_match('/^="\d+"$/', $v)) return $v;        // NISN sebagai teks, dibuat server sendiri (lihat teks())
+                if ($v === '-' || is_numeric($v)) return $v;        // tanda kosong & angka biasa bukan rumus
+                return preg_match('/^[=+\-@\t\r]/', $v) ? "'" . $v : $v;
+            }, $row));
+        }
+        rewind($out);
+        $csv = stream_get_contents($out);
+        fclose($out);
+        return "\xEF\xBB\xBF" . $csv; // BOM agar Excel membaca UTF-8
     }
 
     /**
@@ -380,12 +483,28 @@ class AdminController extends Controller
     }
 
     /** GET /api/admin/stats — Dashboard statistik untuk web admin (termasuk metrik SMK lengkap) */
-    public function stats(): JsonResponse
+    public function stats(Request $request): JsonResponse
     {
         $admin = JWTAuth::user();
         if (!$admin->isAdmin() && !$admin->isGuru()) {
             return response()->json(['message' => 'Tidak diizinkan.'], 403);
         }
+
+        // ── Filter opsional untuk widget prestasi (?tahun=2025&tingkat=Nasional&jurusan=RPL) ──
+        $fTahun   = $request->query('tahun');
+        $fTingkat = $request->query('tingkat');
+        $fJurusan = $request->query('jurusan');
+        $achievements = function (bool $pakaiTahun = true) use ($fTahun, $fTingkat, $fJurusan) {
+            $q = Achievement::query();
+            if ($pakaiTahun && $fTahun)  $q->where('tahun', (int) $fTahun);
+            if ($fTingkat)               $q->where('tingkat', $fTingkat);
+            if ($fJurusan)               $q->whereHas('user', fn ($u) => $u->where('jurusan', $fJurusan));
+            return $q;
+        };
+        $tingkatRank = [
+            'Kecamatan / Kabupaten' => 1, 'Kota / Madya' => 2, 'Provinsi' => 3,
+            'Nasional' => 4, 'Internasional' => 5,
+        ];
 
         // 1. Siswa aktif per jurusan
         $siswaPerJurusan = User::where('role', 'siswa')
@@ -426,6 +545,98 @@ class AdminController extends Controller
             ->limit(5)
             ->get();
 
+        // ── Widget prestasi (mengikuti filter tahun/tingkat/jurusan bila diberikan) ──
+        // 6. Status validasi
+        $prestasiStatus = $achievements()
+            ->selectRaw('status_validasi as status, COUNT(*) as total')
+            ->groupBy('status_validasi')
+            ->get();
+
+        // 7. Prestasi tervalidasi per tingkat
+        $prestasiPerTingkat = $achievements()
+            ->where('status_validasi', 'Approved')
+            ->selectRaw('tingkat, COUNT(*) as total')
+            ->groupBy('tingkat')
+            ->get()
+            ->sortByDesc(fn ($r) => $tingkatRank[$r->tingkat] ?? 0)
+            ->values();
+
+        // 8. Tren per tahun prestasi (tidak memakai filter tahun, agar garisnya tetap utuh)
+        $prestasiPerTahun = $achievements(false)
+            ->selectRaw("tahun, COUNT(*) as diajukan, SUM(CASE WHEN status_validasi = 'Approved' THEN 1 ELSE 0 END) as disetujui")
+            ->groupBy('tahun')
+            ->orderBy('tahun')
+            ->get();
+
+        // 9. Siswa berprestasi (Top 10: jumlah prestasi tervalidasi, tie-break tingkat tertinggi)
+        $topSiswa = $achievements()
+            ->where('status_validasi', 'Approved')
+            ->with('user:id,name,nisn,class_name,jurusan')
+            ->get()
+            ->groupBy('user_id')
+            ->map(function ($items) use ($tingkatRank) {
+                $best = $items->sortByDesc(fn ($a) => $tingkatRank[$a->tingkat] ?? 0)->first();
+                $u = $items->first()->user;
+                return [
+                    'nama'              => $u->name ?? '-',
+                    'nisn'              => $u->nisn ?? '',
+                    'kelas'             => $u->class_name ?? '-',
+                    'jurusan'           => $u->jurusan ?? '-',
+                    'total'             => $items->count(),
+                    'tingkat_tertinggi' => $best->tingkat,
+                    'rank_tertinggi'    => $tingkatRank[$best->tingkat] ?? 0,
+                ];
+            })
+            ->sort(fn ($a, $b) => [$b['total'], $b['rank_tertinggi']] <=> [$a['total'], $a['rank_tertinggi']])
+            ->take(10)
+            ->values();
+
+        // 10. Prestasi terbaru (tervalidasi)
+        $prestasiTerbaru = $achievements()
+            ->where('status_validasi', 'Approved')
+            ->with('user:id,name,class_name')
+            ->orderByDesc('validated_at')
+            ->orderByDesc('id')
+            ->limit(5)
+            ->get()
+            ->map(fn ($a) => [
+                'nama_kegiatan' => $a->nama_kegiatan,
+                'nama'          => $a->user->name ?? '-',
+                'kelas'         => $a->user->class_name ?? '-',
+                'tingkat'       => $a->tingkat,
+                'peringkat'     => $a->peringkat,
+                'tahun'         => $a->tahun,
+            ]);
+
+        // 11. Rekap per jurusan (siswa, alumni, prestasi tervalidasi)
+        $rekapJurusan = User::whereIn('role', ['siswa', 'alumni'])
+            ->whereNotNull('jurusan')
+            ->distinct()
+            ->pluck('jurusan')
+            ->sort()
+            ->values()
+            ->map(function ($j) {
+                $siswa  = User::where('role', 'siswa')->where('jurusan', $j)->count();
+                $alumni = User::where('role', 'alumni')->where('jurusan', $j)->count();
+                $prest  = Achievement::where('status_validasi', 'Approved')
+                    ->whereHas('user', fn ($u) => $u->where('jurusan', $j))->count();
+                return ['jurusan' => $j, 'siswa' => $siswa, 'alumni' => $alumni, 'prestasi' => $prest];
+            });
+
+        // 12. Kompetensi keahlian
+        $kompetensiPerTahun = SkillCompetency::selectRaw('COALESCE(tahun_pelajaran, "-") as tahun_pelajaran, COUNT(*) as total')
+            ->groupBy('tahun_pelajaran')->orderBy('tahun_pelajaran')->get();
+        $kompetensiPerLevel = SkillCompetency::selectRaw('level, COUNT(*) as total')
+            ->groupBy('level')->get();
+
+        // 13. Pilihan untuk panel filter
+        $filterOptions = [
+            'tahun'   => Achievement::query()->distinct()->orderByDesc('tahun')->pluck('tahun')->values(),
+            'tingkat' => array_keys($tingkatRank),
+            'jurusan' => User::whereIn('role', ['siswa', 'alumni'])->whereNotNull('jurusan')
+                ->distinct()->orderBy('jurusan')->pluck('jurusan')->values(),
+        ];
+
         return response()->json([
             'success' => true,
             'data' => [
@@ -434,6 +645,7 @@ class AdminController extends Controller
                 'total_guru'           => User::where('role','guru')->count(),
                 'prestasi_pending'     => Achievement::where('status_validasi','Pending')->count(),
                 'prestasi_approved'    => Achievement::where('status_validasi','Approved')->count(),
+                'prestasi_rejected'    => Achievement::where('status_validasi','Rejected')->count(),
                 'tracer_filled'        => TracerStudy::count(),
                 'total_kompetensi'     => SkillCompetency::count(),
                 'siswa_per_jurusan'    => $siswaPerJurusan,
@@ -441,6 +653,16 @@ class AdminController extends Controller
                 'tracer_status'        => $tracerStatus,
                 'top_kampus'           => $topKampus,
                 'top_industri'         => $topIndustri,
+                // Widget dashboard baru (prestasi mengikuti filter opsional)
+                'prestasi_status'      => $prestasiStatus,
+                'prestasi_per_tingkat' => $prestasiPerTingkat,
+                'prestasi_per_tahun'   => $prestasiPerTahun,
+                'top_siswa'            => $topSiswa,
+                'prestasi_terbaru'     => $prestasiTerbaru,
+                'rekap_jurusan'        => $rekapJurusan,
+                'kompetensi_per_tahun' => $kompetensiPerTahun,
+                'kompetensi_per_level' => $kompetensiPerLevel,
+                'filter_options'       => $filterOptions,
             ],
         ]);
     }

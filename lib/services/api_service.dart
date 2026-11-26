@@ -61,7 +61,25 @@ class ApiService {
           // dan ProfileController sendiri yang mengurus pembersihan sesi + navigasi.
           final isLoginEndpoint = requestPath.contains('/login') ||
               requestPath.contains('/auth') ||
-              requestPath.contains('/logout');
+              requestPath.contains('/logout') ||
+              requestPath.contains('/refresh');
+
+          // Token kedaluwarsa: perpanjang SEKALI lalu ulangi permintaan, supaya siswa tidak keluar tiap jam.
+          final sudahDiulang = err.requestOptions.extra['retried'] == true;
+          if (err.response?.statusCode == 401 && !isLoginEndpoint && !sudahDiulang) {
+            final tokenBaru = await _refreshToken();
+            if (tokenBaru != null) {
+              final opts = err.requestOptions
+                ..extra['retried'] = true
+                ..headers['Authorization'] = 'Bearer $tokenBaru';
+              if (opts.data is FormData) opts.data = (opts.data as FormData).clone();
+              try {
+                return handler.resolve(await _dio.fetch(opts));
+              } on DioException catch (e) {
+                return handler.next(e);
+              }
+            }
+          }
 
           if (err.response?.statusCode == 401 && !isLoginEndpoint) {
             await AuthService().deleteToken();
@@ -78,6 +96,27 @@ class ApiService {
         },
       ),
     );
+  }
+
+  /// Minta token baru ke POST /refresh. Permintaan yang gagal bersamaan memakai SATU proses perpanjangan,
+  /// karena token lama langsung masuk daftar hitam setelah diperpanjang. Null bila gagal (mis. akun nonaktif).
+  Future<String?>? _refreshing;
+  Future<String?> _refreshToken() {
+    return _refreshing ??= () async {
+      try {
+        final lama = await AuthService().getToken();
+        if (lama == null || lama.isEmpty) return null;
+        final res = await Dio(BaseOptions(baseUrl: kBaseUrl, headers: {'Accept': 'application/json'}))
+            .post('/refresh', options: Options(headers: {'Authorization': 'Bearer $lama'}));
+        final baru = (res.data is Map) ? res.data['token'] as String? : null;
+        if (baru != null && baru.isNotEmpty) await AuthService().saveToken(baru);
+        return baru;
+      } catch (_) {
+        return null;
+      } finally {
+        Future.microtask(() => _refreshing = null);
+      }
+    }();
   }
 
   // ─── Generic HTTP Methods ──────────────────────────────────────────────────

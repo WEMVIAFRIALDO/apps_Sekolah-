@@ -210,7 +210,7 @@ class ProfilePage extends StatelessWidget {
                     const SizedBox(height: 14),
                     Center(
                       child: Text(
-                        'SALUT v1.0.0 • SMK Negeri 1 Teladan',
+                        'SALUT v1.0.0 • SMK Negeri 1 Liwa',
                         style: TextStyle(fontSize: 11, color: theme.textMuted),
                       ),
                     ),

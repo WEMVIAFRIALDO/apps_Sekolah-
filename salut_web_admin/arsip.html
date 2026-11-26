@@ -8,8 +8,9 @@
 <script src="js/theme-init.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/crystal.css">
 </head>
 <body>
 <div id="toast-container"></div>
@@ -72,7 +73,7 @@
       <img class="brand-mark" src="img/logo_salut.png" alt="">
       <div>
         <p class="brand-role" id="sidebar-role-label">Admin Panel</p>
-        <span class="brand-sub">v1.0 • SMK 1 Teladan</span>
+        <span class="brand-sub">v1.0 • SMK 1 Liwa</span>
       </div>
     </div>
     <nav class="nav-section" id="sidebar-nav" aria-label="Menu"></nav>
@@ -281,7 +282,7 @@
   async function openManageModal(alumni) {
     currentActiveAlumni = alumni;
     document.getElementById('modal-alumni-name').textContent = alumni.name;
-    document.getElementById('modal-alumni-nisn').textContent = `NISN: ${alumni.nisn} | Angkatan: ${alumni.angkatan || '-'} • ${alumni.class_name || 'SMK 1 Teladan'}`;
+    document.getElementById('modal-alumni-nisn').textContent = `NISN: ${alumni.nisn} | Angkatan: ${alumni.angkatan || '-'} • ${alumni.class_name || 'SMK 1 Liwa'}`;
     document.getElementById('inp-title').value = `Dokumen Kelulusan - ${alumni.name}`;
     document.getElementById('modal-manage-arsip').classList.add('show');
 
@@ -362,12 +363,7 @@
     btn.textContent = 'Mengunggah...';
 
     try {
-      const token = localStorage.getItem('salut_token');
-      const res = await fetch(API_BASE + '/arsip', {
-        method: 'POST',
-        headers: { 'Authorization': 'Bearer ' + token },
-        body: fd
-      });
+      const res = await Api.raw('/arsip', { method: 'POST', body: fd });
       const json = await res.json();
       if (!res.ok) throw new Error(json.message || 'Gagal mengunggah berkas.');
 

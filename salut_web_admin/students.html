@@ -7,8 +7,9 @@
 <script src="js/theme-init.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/crystal.css">
 </head>
 <body>
 <div id="toast-container"></div>
@@ -44,6 +45,25 @@
     <div class="modal-actions">
       <button type="button" class="btn btn-primary" onclick="submitAdd()"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Simpan pengguna</button>
       <button type="button" class="btn btn-ghost" onclick="document.getElementById('modal-add').classList.remove('show')">Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Data Alumni per Tahun Lulus (khusus admin) -->
+<div class="modal-overlay" id="modal-alumni">
+  <div class="modal modal-md">
+    <div class="modal-title">Data alumni per tahun lulus</div>
+    <div class="modal-sub">Untuk arsip akreditasi dan melihat sebaran lulusan. File CSV bisa dibuka di Excel.</div>
+    <div id="alumni-alert" class="alert alert-error" role="alert" hidden></div>
+    <div class="form-group">
+      <label class="form-label" for="sel-tahun-lulus">Tahun lulus</label>
+      <select id="sel-tahun-lulus" class="form-input form-select"><option value="">Semua tahun</option></select>
+    </div>
+    <ul class="link-list" id="alumni-tahun-ringkas" aria-label="Jumlah alumni per tahun lulus"></ul>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" onclick="exportAlumni()"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Unduh data alumni</button>
+      <button type="button" class="btn btn-ghost" onclick="exportRekapAlumni()"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Unduh rekap per tahun</button>
+      <button type="button" class="btn btn-ghost" onclick="document.getElementById('modal-alumni').classList.remove('show')">Tutup</button>
     </div>
   </div>
 </div>
@@ -86,7 +106,7 @@
       <img class="brand-mark" src="img/logo_salut.png" alt="">
       <div>
         <p class="brand-role" id="sidebar-role-label">Admin Panel</p>
-        <span class="brand-sub">v1.0 • SMK 1 Teladan</span>
+        <span class="brand-sub">v1.0 • SMK 1 Liwa</span>
       </div>
     </div>
     <nav class="nav-section" id="sidebar-nav" aria-label="Menu"></nav>
@@ -105,7 +125,6 @@
     <header class="topbar">
       <div><h1 class="page-title">Siswa &amp; Alumni</h1><p class="page-sub">Manajemen akun pengguna SALUT</p></div>
       <div class="btn-group" id="topbar-actions">
-        <button type="button" class="btn btn-ghost" onclick="exportAlumni()"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export alumni (CSV)</button>
         <button type="button" class="btn btn-ghost" onclick="openImportModal()"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Import CSV</button>
       </div>
     </header>
@@ -164,6 +183,9 @@ const currentUser = Auth.user();
 const isAdmin = currentUser && currentUser.role === 'admin';
 
 if (isAdmin) {
+  document.getElementById('topbar-actions').insertAdjacentHTML('afterbegin',
+    '<button type="button" class="btn btn-ghost" onclick="openAlumniModal()">' + Icons.svg('download', 16) + 'Data alumni per tahun</button>'
+  );
   document.getElementById('topbar-actions').insertAdjacentHTML('beforeend',
     '<button type="button" class="btn btn-primary" onclick="document.getElementById(\'modal-add\').classList.add(\'show\')">' + Icons.svg('plus', 16) + 'Tambah pengguna</button>'
   );
@@ -257,21 +279,53 @@ async function promoteAlumni(id, name) {
   } catch(e) { toast(e.message || 'Gagal promosi.', 'error'); }
 }
 
-async function exportAlumni() {
+// Unduh file CSV dari server (token ikut terkirim lewat Api.raw)
+async function unduhCsv(path, namaCadangan) {
+  var res = await Api.raw(path);
+  if (!res.ok) throw new Error(res.status === 403 ? 'Hanya Admin yang boleh mengunduh data alumni.' : 'Gagal menyiapkan file.');
+  var nama = ((res.headers.get('Content-Disposition') || '').match(/filename=([^;]+)/) || [])[1] || namaCadangan;
+  var url = window.URL.createObjectURL(await res.blob());
+  var a = document.createElement('a');
+  a.href = url; a.download = nama.trim();
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function() { window.URL.revokeObjectURL(url); }, 1000);
+}
+
+async function openAlumniModal() {
+  document.getElementById('alumni-alert').style.display = 'none';
+  document.getElementById('modal-alumni').classList.add('show');
   try {
-    toast('Menyiapkan file CSV...', 'info');
-    var token = localStorage.getItem('salut_token');
-    var res = await fetch(API_BASE + '/admin/alumni/export', {
-      headers: { 'Authorization': 'Bearer ' + token }
-    });
-    if (!res.ok) throw new Error('Gagal export (hanya Admin yang diizinkan)');
-    var blob = await res.blob();
-    var url  = window.URL.createObjectURL(blob);
-    var a    = document.createElement('a');
-    a.href = url; a.download = 'Data_Alumni_SALUT_' + new Date().toISOString().split('T')[0] + '.csv';
-    document.body.appendChild(a); a.click(); a.remove();
-    toast('Berhasil download data alumni!', 'success');
-  } catch(e) { toast(e.message, 'error'); }
+    var res = await Api.get('/admin/alumni/tahun-lulus');
+    var tahun = (res && res.data) || [];
+    var sel = document.getElementById('sel-tahun-lulus');
+    sel.innerHTML = '<option value="">Semua tahun</option>' + tahun.filter(function(t) { return t.tahun; })
+      .map(function(t) { return '<option value="' + UI.esc(t.tahun) + '">' + UI.esc(t.tahun) + '</option>'; }).join('');
+    document.getElementById('alumni-tahun-ringkas').innerHTML = tahun.map(function(t) {
+      return '<li class="list-item"><span class="list-item-title">Lulus ' + UI.esc(t.tahun || 'tanpa tahun') + '</span><span class="list-item-note">' + UI.esc(t.jumlah) + ' alumni</span></li>';
+    }).join('') || '<li class="list-item">Belum ada alumni.</li>';
+  } catch (e) { showAlumniError(e.message || 'Gagal memuat tahun lulus.'); }
+}
+
+function showAlumniError(msg) {
+  var al = document.getElementById('alumni-alert');
+  al.textContent = msg; al.style.display = 'block';
+}
+
+async function exportAlumni() {
+  var tahun = document.getElementById('sel-tahun-lulus').value;
+  try {
+    toast('Menyiapkan data alumni...', 'info');
+    await unduhCsv('/admin/alumni/export' + (tahun ? '?tahun=' + encodeURIComponent(tahun) : ''), 'Data_Alumni.csv');
+    toast('Data alumni ' + (tahun ? 'lulusan ' + tahun : 'semua tahun') + ' berhasil diunduh.', 'success');
+  } catch (e) { showAlumniError(e.message); }
+}
+
+async function exportRekapAlumni() {
+  try {
+    toast('Menyiapkan rekap per tahun lulus...', 'info');
+    await unduhCsv('/admin/alumni/rekap-export', 'Rekap_Alumni.csv');
+    toast('Rekap alumni per tahun lulus berhasil diunduh.', 'success');
+  } catch (e) { showAlumniError(e.message); }
 }
 
 function toggleFields() {
@@ -385,20 +439,20 @@ async function submitImportCsv() {
   formData.append('file', file);
 
   try {
-    const token = localStorage.getItem('salut_token');
-    const res = await fetch(API_BASE + '/admin/users/import-csv', {
-      method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + token },
-      body: formData
-    });
+    const res = await Api.raw('/admin/users/import-csv', { method: 'POST', body: formData });
     const json = await res.json();
     if (!res.ok) throw new Error(json.message || 'Gagal import file');
 
-    toast(json.message || 'Import berhasil!', 'success');
+    toast(json.message || 'Import berhasil!', json.skipped && json.skipped.length ? 'info' : 'success');
     fileInput.value = '';
+    if (json.skipped && json.skipped.length) {   // baris yang ditolak server, ditampilkan apa adanya (teks, bukan HTML)
+      var al = document.getElementById('import-alert');
+      al.textContent = 'Baris dilewati:\n' + json.skipped.slice(0, 20).join('\n') + (json.skipped.length > 20 ? '\n…dan ' + (json.skipped.length - 20) + ' lainnya.' : '');
+      al.style.whiteSpace = 'pre-line'; al.style.display = 'block';
+    }
     if (json.accounts && json.accounts.length) {
       showImportResult(json.accounts);
-    } else {
+    } else if (!(json.skipped && json.skipped.length)) {   // ada baris dilewati: biarkan terbuka supaya alasannya terbaca
       closeImportModal();
     }
     loadStats(); loadUsers(currentPage);

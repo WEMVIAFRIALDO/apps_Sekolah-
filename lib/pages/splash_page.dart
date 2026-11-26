@@ -7,7 +7,7 @@ import '../services/auth_service.dart';
 
 /// Halaman Splash Screen - Konsep "Cyber-Academic Elite"
 /// Memadukan estetika futuristik modern (Deep Obsidian, Electric Cyan Glow, Frosted Glass)
-/// dengan wibawa institusi SMK Negeri 1 Teladan.
+/// dengan wibawa institusi SMK Negeri 1 Liwa.
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
 
@@ -243,7 +243,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
 
                             // Identitas Sekolah & Aplikasi
                             const Text(
-                              'SMK NEGERI 1 TELADAN',
+                              'SMK NEGERI 1 LIWA',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 17,

@@ -2,7 +2,7 @@ SALUT - CONTOH DATA LOGIN (PASSWORD DISAMARKAN)
 Hanya untuk development/testing lokal.
 
 Backend API : http://localhost:8000/api
-Web Admin   : salut_web_admin/index.html
+Web Admin   : salut_web_admin/index.html (beranda) -> login.html (login admin/guru)
 Database    : MySQL salut_db (XAMPP, port 3306)
 
 Role    NISN         Password   Dipakai di

@@ -10,7 +10,7 @@ return new class extends Migration {
             $table->string('nisn', 10)->unique()->nullable()->after('id');
             $table->enum('role', ['admin', 'guru', 'siswa', 'alumni'])->default('siswa')->after('email');
             $table->string('phone', 20)->nullable()->after('role');
-            $table->string('school')->default('SMA Negeri 1 Teladan')->after('phone');
+            $table->string('school')->default('SMK Negeri 1 Liwa')->after('phone');
             $table->string('class_name', 20)->nullable()->after('school');
             $table->year('angkatan')->nullable()->after('class_name');
             $table->date('graduation_date')->nullable()->after('angkatan');

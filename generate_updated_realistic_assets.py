@@ -168,7 +168,7 @@ def render_web_admin_dashboard(out_path):
     draw = ImageDraw.Draw(img)
     
     # Window Header
-    draw_window_header(draw, w, "SALUT Web Management Portal - SMK Negeri 1 Teladan", app_title="Google Chrome")
+    draw_window_header(draw, w, "SALUT Web Management Portal - SMK Negeri 1 Liwa", app_title="Google Chrome")
     
     # Browser URL Bar
     draw.rectangle([0, 36, w, 75], fill=(20, 26, 46))
@@ -196,7 +196,7 @@ def render_web_admin_dashboard(out_path):
     f_brand = get_font(FONT_UI_BOLD, 16)
     f_sub = get_font(FONT_UI, 10)
     draw.text((78, 97), "SALUT", fill=(255, 255, 255), font=f_brand)
-    draw.text((78, 117), "SMK Negeri 1 Teladan", fill=(148, 163, 184), font=f_sub)
+    draw.text((78, 117), "SMK Negeri 1 Liwa", fill=(148, 163, 184), font=f_sub)
     
     # Menu Items
     menu = [
@@ -582,7 +582,7 @@ def build_all_assets():
         draw.text((w//2 - 105, 280), "PORTAL RESMI AKADEMIK & ALUMNI", fill=(56, 189, 248), font=f_badge)
         
         # Institution text
-        draw.text((w//2 - 80, 310), "SMK Negeri 1 Teladan", fill=(148, 163, 184), font=get_font(FONT_UI, 12))
+        draw.text((w//2 - 80, 310), "SMK Negeri 1 Liwa", fill=(148, 163, 184), font=get_font(FONT_UI, 12))
         
         # Card Form
         card_y = 350
@@ -623,7 +623,7 @@ def build_all_assets():
             except Exception:
                 pass
         draw.text((68, 50), "SALUT Siswa", fill=(255, 255, 255), font=get_font(FONT_UI_BOLD, 15))
-        draw.text((68, 70), "SMK Negeri 1 Teladan", fill=(148, 163, 184), font=get_font(FONT_UI, 10))
+        draw.text((68, 70), "SMK Negeri 1 Liwa", fill=(148, 163, 184), font=get_font(FONT_UI, 10))
         draw.text((w - 55, 54), "☀️", fill=(255, 255, 255), font=get_font(FONT_UI, 14))
         
         # Student Identity Card
@@ -777,7 +777,7 @@ def build_all_assets():
         draw.text((25, 105), "Dokumen Resmi Terverifikasi", fill=(255, 255, 255), font=get_font(FONT_UI_BOLD, 13))
         
         docs = [
-            ("🎓 Ijazah SMK Negeri 1 Teladan", "No: DN-01/M-SMK/24/001928", "Status: Asli Terbit • QR-Code Valid", "UNDUH PDF"),
+            ("🎓 Ijazah SMK Negeri 1 Liwa", "No: DN-01/M-SMK/24/001928", "Status: Asli Terbit • QR-Code Valid", "UNDUH PDF"),
             ("📄 Surat Keterangan Lulus (SKL)", "No: 421.5/SKL/SMK1/2026", "Status: Legal Sementera Pengganti Ijazah", "UNDUH PDF"),
             ("📊 Transkrip Nilai Akademik Lengkap", "Semester 1 s.d. 6 Rata-rata 88.4", "Status: Terlegalisir Kepala Sekolah", "UNDUH PDF"),
             ("📑 Surat Keterangan Hasil UN (SKHUN)", "No: SKHUN-SMK-2026-991", "Status: Arsip Lengkap", "UNDUH PDF")
@@ -809,7 +809,7 @@ def build_all_assets():
         draw.rounded_rectangle([15, ny, w - 15, ny + 95], radius=14, fill=(30, 41, 69), outline=(56, 189, 248))
         draw.text((30, ny + 12), "🎓 SALUT • PENGUMUMAN RESMI", fill=(56, 189, 248), font=get_font(FONT_UI_BOLD, 11))
         draw.text((w - 65, ny + 12), "Sekarang", fill=(148, 163, 184), font=get_font(FONT_UI, 9))
-        draw.text((30, ny + 34), "Selamat! Anda Dinyatakan LULUS dari SMK 1 Teladan", fill=(255, 255, 255), font=get_font(FONT_UI_BOLD, 11))
+        draw.text((30, ny + 34), "Selamat! Anda Dinyatakan LULUS dari SMK 1 Liwa", fill=(255, 255, 255), font=get_font(FONT_UI_BOLD, 11))
         draw.text((30, ny + 56), "Arsip SKL dan Transkrip Nilai Anda telah tersedia.", fill=(203, 213, 225), font=get_font(FONT_UI, 10))
         draw.text((30, ny + 74), "Ketuk notifikasi ini untuk membuka arsip ijazah digital Anda.", fill=(148, 163, 184), font=get_font(FONT_UI, 9))
         

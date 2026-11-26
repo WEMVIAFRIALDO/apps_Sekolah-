@@ -321,7 +321,7 @@ def make_screenshot_laporan3_05_api_testing():
         ('    "nisn": "0054321987",', (206, 145, 120)),
         ('    "email": "0054321987@salut.sch.id",', (206, 145, 120)),
         ('    "role": "siswa",', (206, 145, 120)),
-        ('    "school": "SMK Negeri 1 Teladan",', (206, 145, 120)),
+        ('    "school": "SMK Negeri 1 Liwa",', (206, 145, 120)),
         ('    "class": "XII RPL 1",', (206, 145, 120)),
         ('    "angkatan": 2026,', (181, 206, 168)),
         ('    "joined_at": "2026-10-13"', (206, 145, 120)),
@@ -569,7 +569,7 @@ def make_screenshot_laporan4_03_login_mobile():
     draw.text((w//2 - 35, 585), "MASUK", font=get_font(FONT_UI_BOLD, 14), fill=(255, 255, 255))
     
     # Footer info
-    draw.text((w//2 - 120, 680), "SMK Negeri 1 Teladan • Versi 1.0.0", font=get_font(FONT_UI, 11), fill=(180, 205, 230))
+    draw.text((w//2 - 120, 680), "SMK Negeri 1 Liwa • Versi 1.0.0", font=get_font(FONT_UI, 11), fill=(180, 205, 230))
     
     # Navigation bar bottom (Android)
     draw.rectangle([w//2 - 60, h-15, w//2 + 60, h-10], fill=(255, 255, 255))

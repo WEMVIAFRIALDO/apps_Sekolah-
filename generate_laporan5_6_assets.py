@@ -679,7 +679,7 @@ def make_screenshot_laporan6_08_webadmin_analytics():
     draw_window_frame(draw, w, h, "Web Admin SALUT - dashboard.html", "Analitik Ekosistem Kejuruan SMK & Tracer Study", bg_color=(248, 250, 252))
     
     draw.rectangle([0, 39, w, 75], fill=(30, 58, 95))
-    draw.text((25, 48), "SALUT ADMIN PANEL - SMK NEGERI 1 TELADAN", font=get_font(FONT_UI_BOLD, 13), fill=(255, 255, 255))
+    draw.text((25, 48), "SALUT ADMIN PANEL - SMK NEGERI 1 LIWA", font=get_font(FONT_UI_BOLD, 13), fill=(255, 255, 255))
     draw.text((w-180, 50), "Role: Super Administrator", font=get_font(FONT_UI, 11), fill=(200, 220, 240))
     
     # 4 Metric Cards

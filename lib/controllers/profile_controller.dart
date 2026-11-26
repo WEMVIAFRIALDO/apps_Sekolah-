@@ -14,9 +14,9 @@ class ProfileController extends GetxController {
   // ─── Data Profil (Dimuat dari AuthService & Storage) ────────────────────────
   var userName = 'Budi Santoso'.obs;
   var userNisn = '0054321987'.obs;
-  var userEmail = 'budi.santoso@siswa.smkn1teladan.sch.id'.obs;
+  var userEmail = 'budi.santoso@siswa.smkn1liwa.sch.id'.obs;
   var userPhone = '+62 812-3456-7890'.obs;
-  var userSchool = 'SMK Negeri 1 Teladan'.obs;
+  var userSchool = 'SMK Negeri 1 Liwa'.obs;
   var userClass = 'XII TKJ 1'.obs;
   var userAngkatan = '2024'.obs;
   var userRole = 'Siswa'.obs; // nilai: 'Siswa' atau 'Alumni'

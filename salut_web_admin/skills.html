@@ -7,8 +7,9 @@
 <script src="js/theme-init.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/crystal.css">
 </head>
 <body>
 <div id="toast-container"></div>
@@ -89,7 +90,7 @@
       <img class="brand-mark" src="img/logo_salut.png" alt="">
       <div>
         <p class="brand-role" id="sidebar-role-label">Admin Panel</p>
-        <span class="brand-sub">v1.0 • SMK 1 Teladan</span>
+        <span class="brand-sub">v1.0 • SMK 1 Liwa</span>
       </div>
     </div>
     <nav class="nav-section" id="sidebar-nav" aria-label="Menu"></nav>
@@ -195,6 +196,7 @@ async function loadStudents() {
 
         const res = await Api.get(url);
         const students = res.data;
+        studentsById = Object.fromEntries((students || []).map(s => [s.id, s]));
 
         if (!students || students.length === 0) {
             tbody.innerHTML = stateRow(UI.empty('Tidak ada siswa yang cocok', 'Ubah jurusan atau kata kunci pencarian.', 'users'));
@@ -215,7 +217,7 @@ async function loadStudents() {
                     <td class="num">${UI.esc(s.angkatan || '-')}</td>
                     <td>${roleBadge}</td>
                     <td class="col-right">
-                        <button type="button" class="btn btn-ghost btn-sm" onclick="openStudentSkills(${s.id}, '${UI.esc(escapeQuotes(s.name))}', '${UI.esc(s.nisn)}', '${UI.esc(escapeQuotes(s.jurusan || ''))}')">${Icons.svg('flask', 16)}Kelola skill</button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="openStudentById(${Number(s.id)})">${Icons.svg('flask', 16)}Kelola skill</button>
                     </td>
                 </tr>
             `;
@@ -225,8 +227,12 @@ async function loadStudents() {
     }
 }
 
-function escapeQuotes(str) {
-    return (str || '').replace(/'/g, "\\'");
+// Data siswa diambil dari memori lewat id (angka), bukan disisipkan ke onclick:
+// nama berisi tanda kutip atau garis miring tidak bisa merusak tombol atau menyisipkan kode.
+let studentsById = {};
+function openStudentById(id) {
+    const s = studentsById[id];
+    if (s) openStudentSkills(s.id, s.name, s.nisn, s.jurusan || '');
 }
 
 async function openStudentSkills(studentId, name, nisn, jurusan) {

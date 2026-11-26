@@ -350,7 +350,7 @@ def build_master_document():
     add_image_with_caption(doc, os.path.join(SCREENSHOTS_DIR, "laporan5_06_skills_mobile_app.png"), "Gambar 5.6: Tampilan antarmuka mobile daftar portofolio keahlian SKPI siswa.")
     
     add_heading_2(doc, "5.5 Modul Arsip Digital Kelulusan Mobile (arsip_page.dart)")
-    add_p(doc, "Pusat arsip digital menyediakan repositori mandiri bagi alumni untuk mengunduh dokumen kelulusan resmi dalam format PDF beresolusi tinggi yang telah dilengkapi barcode verifikasi keabsahan. Dokumen mencakup Ijazah SMK Negeri 1 Teladan, Surat Keterangan Lulus (SKL), Transkrip Nilai Akademik Lengkap, dan SKHUN.")
+    add_p(doc, "Pusat arsip digital menyediakan repositori mandiri bagi alumni untuk mengunduh dokumen kelulusan resmi dalam format PDF beresolusi tinggi yang telah dilengkapi barcode verifikasi keabsahan. Dokumen mencakup Ijazah SMK Negeri 1 Liwa, Surat Keterangan Lulus (SKL), Transkrip Nilai Akademik Lengkap, dan SKHUN.")
     add_image_with_caption(doc, os.path.join(SCREENSHOTS_DIR, "laporan5_07_arsip_mobile_app.png"), "Gambar 5.7: Tampilan antarmuka pengunduhan berkas arsip kelulusan digital.")
     add_image_with_caption(doc, os.path.join(SCREENSHOTS_DIR, "laporan5_08_git_push.png"), "Gambar 5.8: Riwayat commit dan push modul Laporan 5 ke repositori GitHub.")
     
@@ -381,11 +381,11 @@ def build_master_document():
     add_image_with_caption(doc, os.path.join(SCREENSHOTS_DIR, "laporan6_07_tracer_study_app.png"), "Gambar 6.7: Antarmuka formulir kuesioner pelacakan karir alumni (Tracer Study).")
     
     add_heading_2(doc, "6.5 Dashboard Web Administrator & Analitik Kejuruan SMK")
-    add_p(doc, "Pihak manajemen sekolah dan dewan guru dibekali portal Web Administrator canggih yang berjalan dengan konsep visual Cyber-Academic Dark. Dashboard ini mengintegrasikan pustaka Chart.js secara lokal (offline-ready) untuk menyajikan grafik visual analitik kejuruan SMK Negeri 1 Teladan:")
+    add_p(doc, "Pihak manajemen sekolah dan dewan guru dibekali portal Web Administrator canggih yang berjalan dengan konsep visual Cyber-Academic Dark. Dashboard ini mengintegrasikan pustaka Chart.js secara lokal (offline-ready) untuk menyajikan grafik visual analitik kejuruan SMK Negeri 1 Liwa:")
     add_p(doc, "1. Grafik Batang Siswa per Jurusan: Menampilkan distribusi riil siswa di jurusan Teknik Komputer & Jaringan (X TKJ 1, X TKJ 2, XI TKJ 1, XI TKJ 2), Rekayasa Perangkat Lunak (XII RPL 1), dan Multimedia (XII MM 1).", indent=0.5)
     add_p(doc, "2. Grafik Donat Sebaran Tracer Study: Menunjukkan persentase alumni yang telah terserap di industri DUDI (62%), melanjutkan kuliah di perguruan tinggi (24%), wirausaha mandiri (10%), dan proses seleksi kerja (4%).", indent=0.5)
     add_p(doc, "3. Kartu Top Perguruan Tinggi & Top Industri: Menyajikan daftar institusi favorit alumni seperti Universitas Lampung (Unila), Institut Teknologi Sumatera (ITERA), Politeknik Negeri Lampung (Polinela), serta mitra industri utama seperti PT Telkom Indonesia Tbk, PT Astra Honda Motor, dan GoTo.", indent=0.5)
-    add_image_with_caption(doc, os.path.join(SCREENSHOTS_DIR, "laporan6_08_webadmin_smk_analytics.png"), "Gambar 6.8: Tampilan Dashboard Web Administrator Analitik Kejuruan SMK Negeri 1 Teladan.", width_in=5.8)
+    add_image_with_caption(doc, os.path.join(SCREENSHOTS_DIR, "laporan6_08_webadmin_smk_analytics.png"), "Gambar 6.8: Tampilan Dashboard Web Administrator Analitik Kejuruan SMK Negeri 1 Liwa.", width_in=5.8)
     add_image_with_caption(doc, os.path.join(SCREENSHOTS_DIR, "laporan6_09_git_push_final.png"), "Gambar 6.9: Eksekusi git push milestone final v1.0.0 ke repositori GitHub.")
     
     doc.add_page_break()

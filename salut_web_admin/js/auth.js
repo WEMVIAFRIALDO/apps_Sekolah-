@@ -65,7 +65,7 @@ const Auth = {
         Api.post('/logout').catch(function() {});
         localStorage.removeItem('salut_token');
         localStorage.removeItem('salut_user');
-        window.location.href = 'index.html';
+        window.location.href = 'login.html';
     },
 
     user() {
@@ -84,7 +84,7 @@ const Auth = {
     /** Proteksi halaman — redirect ke login jika tidak ada token */
     guard() {
         if (!localStorage.getItem('salut_token')) {
-            window.location.href = 'index.html';
+            window.location.href = 'login.html';
         }
     },
 
@@ -318,7 +318,7 @@ const Theme = {
             themeSlot.innerHTML = '';
             themeSlot.appendChild(this.buildTopbarSwitch());
         } else {
-            // Halaman tanpa topbar (seperti index.html Login)
+            // Halaman tanpa topbar (seperti login.html)
             let floatWrap = document.getElementById('floating-theme-container');
             if (!floatWrap) {
                 floatWrap = document.createElement('div');

@@ -9,12 +9,14 @@ use App\Http\Controllers\Api\SkillController;
 use Illuminate\Support\Facades\Route;
 
 // ─── Public Routes (tidak perlu JWT) ─────────────────────────────────────────
-Route::post('/login',   [AuthController::class, 'login']);
+Route::post('/login',   [AuthController::class, 'login'])->middleware('throttle:login');
+// Perpanjang token yang baru kedaluwarsa (masih dalam JWT_REFRESH_TTL); akun nonaktif ditolak di AuthController::refresh
+Route::post('/refresh', [AuthController::class, 'refresh'])->middleware('throttle:30,1');
 
 // ─── Protected Routes (wajib JWT Bearer Token) ───────────────────────────────
-Route::middleware('jwt.auth')->group(function () {
+// Pakai JwtMiddleware milik proyek (bukan alias 'jwt.auth' bawaan paket) supaya akun nonaktif ikut ditolak
+Route::middleware(\App\Http\Middleware\JwtMiddleware::class)->group(function () {
     Route::post('/logout',  [AuthController::class, 'logout']);
-    Route::post('/refresh', [AuthController::class, 'refresh']);
 
     // Profil
     Route::prefix('profile')->group(function () {
@@ -53,6 +55,8 @@ Route::middleware('jwt.auth')->group(function () {
         Route::post('/users/import-csv',                        [AdminController::class, 'importCsv']);
         Route::patch('/users/{user}/promote',                   [AdminController::class, 'promoteToAlumni']);
         Route::get('/alumni/export',                            [AdminController::class, 'exportAlumni']);
+        Route::get('/alumni/tahun-lulus',                       [AdminController::class, 'tahunLulusAlumni']);
+        Route::get('/alumni/rekap-export',                      [AdminController::class, 'rekapAlumniExport']);
         // Validasi Prestasi (REQ-F-04)
         Route::get('/achievements',                             [AdminController::class, 'listAchievements']);
         Route::patch('/achievements/{achievement}/validate',    [AdminController::class, 'validateAchievement']);

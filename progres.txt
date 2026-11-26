@@ -136,3 +136,55 @@ Jumat, 6 November 2026 (Sesi 7 - Tindak Lanjut Keamanan)
 - Membuat FcmService di backend dan endpoint PATCH /api/profile/fcm-token.
 - Membatasi unggah arsip hanya untuk Admin.
 - Mengubah FILESYSTEM_DISK menjadi local.
+
+Senin, 16 November 2026 (Sesi 8 - Tema Crystal, Dashboard Baru, Pengujian)
+-------------------------------------------------------------------------
+[FRONTEND FLUTTER]
+- Membuat splash_page_v2.dart, login_page_v2.dart, dan widgets/neon_kit.dart (tema Crystal Neon, animasi bawaan Flutter).
+- Saklar kUseNewAuthUi di routes/app_pages.dart (false = kembali ke splash dan login lama).
+- Gambar latar HP dan laptop dioptimalkan (bg_hp.jpg, bg_desktop.jpg, masing-masing sekitar 340 KB).
+- Memperbarui test/widget_test.dart (sebelumnya usang): splash lalu pindah ke login.
+
+[WEB ADMIN]
+- Login: kartu putih melayang di atas latar kristal, pilihan peran, animasi, getar saat gagal.
+- css/crystal.css (tema Crystal Soft) dimuat oleh dashboard dan 7 halaman; dashboard disusun ulang (6 kartu angka, filter, grafik, tabel, daftar).
+- js/api.js: 401 dari /login tidak dianggap sesi habis; 401 dari /logout tidak memanggil Auth.logout() lagi.
+- js/charts.js: gradien batang dan ChartTheme.crystal (opsional). Tautan Siswa & Alumni disembunyikan dari Guru.
+- Kontras Crystal Soft dihitung (57 pasangan): 2 gagal tipis diperbaiki (gradien tombol dan lencana terang).
+
+[BACKEND LARAVEL]
+- AdminController::stats: filter ?tahun&tingkat&jurusan dan data baru (status, per tingkat, per tahun, top siswa, terbaru, rekap jurusan, kompetensi, opsi filter). Hanya data baca.
+
+[PENGUJIAN]
+- php artisan test: 20 lulus. flutter analyze: bersih. flutter test: lulus.
+- API: 78 pemeriksaan lulus (hak akses 4 peran, validasi, filter berbahaya, konsistensi angka, logout).
+- Web Admin: 8 halaman x 3 lebar layar, peran Admin/Guru/Siswa, interaksi. Aplikasi di HP: debug dan release.
+
+[BUILD & DOKUMEN]
+- flutter build apk --release: 61,2 MB; dipasang ke HP dengan adb install -r (sesi login tetap tersimpan).
+- APK release lama disimpan sebagai app-release_2026-10-18_lama.apk.
+- Memperbarui DESIGN.md (bagian 8), README di apps_sekolah, dan README di root (akun, endpoint, perintah migrasi).
+
+Kamis, 26 November 2026 (Sesi 9 - Ganti Nama Sekolah & Pembersihan)
+-------------------------------------------------------------------------
+- Nama sekolah "Teladan" diganti "SMK Negeri 1 Liwa" / "SMK 1 Liwa" di 33 file (Flutter, Web Admin, backend, README, skrip laporan).
+- Database salut_db: users.school 200 baris diubah menjadi "SMK Negeri 1 Liwa" (izin CEO).
+- Dihapus (tidak dipakai): .widget_preview/ (108 MB), salut_web_admin/dashboard_crystal_v1.html, folder platform ios/linux/macos/windows/web, .playwright-mcp/, salut_app_logo_*.jpg di root.
+- GEMINI.md diringkas dari 73 KB menjadi panduan + keadaan proyek; README dan DESIGN.md dirapikan.
+- Pengujian: flutter test lulus, flutter analyze bersih, php artisan test 20 lulus. APK belum di-build ulang.
+- Login web: kartu kaca lebih ramping dan tidak menutupi label merek di layar pendek; isian NISN & kata sandi otomatis dihapus (kata sandi dulu tersimpan di HTML).
+- Landing page web (salut_web_admin/landing.html + css/landing.css + js/landing.js), BELUM jadi halaman pertama:
+  hero dua lapis (foto sekolah + foto siswa siswa_siswi.png, parallax GSAP), Jurusan pinned, Prestasi horizontal scroll,
+  Karya Siswa (baru), galeri geser + lightbox (Esc/panah/Enter), salin kontak satu klik. GSAP 3.12.5 lokal di js/vendor/.
+  Laptop saja yang memakai efek; HP & "kurangi gerakan" = versi sederhana. Kristal 3D Three.js dicoba lalu dihapus.
+- Isi resmi dari smknegeri1liwa.web.id: visi + 5 dari 16 misi (kutipan), 3 prestasi 2026 dengan tautan berita, 58 penghargaan.
+  Foto ilustrasi sementara dari Wikimedia Commons (kredit di img/landing/SUMBER-FOTO.txt). Tetap 3 jurusan (keputusan CEO).
+- Tahap 4 uji: 360/768/1440 x gelap/terang tanpa geser samping, 0 error console, keyboard (Tab, Enter buka galeri, Esc) lulus.
+- Tahap 5: landing jadi halaman pertama (salut_web_admin/index.html); login dipindah ke login.html (logout & guard ikut), logo SALUT di login kembali ke beranda; start_salut.bat, README, DESIGN.md diperbarui.
+- Karakter hero: ilustrasi Figma AI (hero-karakter.webp), tanpa cahaya ungu, rambut siswa belah tengah.
+- Perbaikan keamanan & bug: batas login (5/menit per NISN+IP), token diperpanjang otomatis (web & Android) lewat /refresh,
+  JwtMiddleware proyek kini benar-benar dipakai (akun nonaktif ditolak), impor CSV divalidasi per baris + transaksi + jurusan otomatis,
+  ekspor CSV aman dari rumus Excel, rapor/skill hanya ke akun siswa (+ bug rank kosong = error 500), statistik skill hanya guru/admin,
+  guru tidak bisa melihat akun admin, tracer study hanya alumni, kredensial tertanam di login Android dihapus, Android menolak akun guru/admin.
+- Tes: php artisan test 32 lulus (HakAksesPeranTest: 4 peran x 22 endpoint + kepemilikan data), flutter analyze bersih, flutter test lulus.
+- Data alumni per tahun lulus (admin): unduh data alumni (filter tahun, dikelompokkan tahun lalu jurusan, + status tracer) dan rekap per tahun untuk akreditasi (jurusan, sebaran tracer, % pengisian). Endpoint /admin/alumni/export?tahun, /alumni/tahun-lulus, /alumni/rekap-export. NISN tetap teks di Excel. 33 tes lulus.

@@ -19,6 +19,9 @@ class JwtMiddleware
             if (!$user) {
                 return response()->json(['message' => 'User tidak ditemukan.'], 401);
             }
+            if (!$user->is_active) {
+                return response()->json(['message' => 'Akun Anda tidak aktif. Hubungi Admin sekolah.'], 401);
+            }
         } catch (TokenExpiredException $e) {
             return response()->json(['message' => 'Token sudah expired. Silakan login ulang.'], 401);
         } catch (TokenInvalidException $e) {

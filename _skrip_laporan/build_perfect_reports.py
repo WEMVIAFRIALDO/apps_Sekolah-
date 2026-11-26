@@ -1071,7 +1071,7 @@ def build_laporan_akhir_lengkap():
     add_body(doc,
         "Pengembangan sistem SALUT ini diharapkan memberikan manfaat teoretis dan praktis, antara lain:\n"
         "1. Bagi Mahasiswa / Pengembang: Mengasah kompetensi profesional dalam rekayasa perangkat lunak multi-platform, arsitektur REST API, dan tata kelola basis data.\n"
-        "2. Bagi SMK Negeri 1 Teladan: Memperoleh sistem tata kelola arsip digital yang aman dari pemalsuan serta memudahkan pemantauan penyerapan lulusan di DUDI.\n"
+        "2. Bagi SMK Negeri 1 Liwa: Memperoleh sistem tata kelola arsip digital yang aman dari pemalsuan serta memudahkan pemantauan penyerapan lulusan di DUDI.\n"
         "3. Bagi Siswa dan Alumni: Mempermudah akses legalisir berkas ijazah digital kapan saja dan memberikan wadah resmi untuk pelaporan karier pascakelulusan."
     )
 
@@ -1263,7 +1263,7 @@ def build_laporan_akhir_lengkap():
         "1. Keberhasilan Penyiapan Toolchain: Rantai perkakas Flutter SDK, Dart, JDK 21 LTS, Android SDK Tools, dan XAMPP Server berhasil dikonfigurasi tanpa kendala (flutter doctor 100% OK).\n"
         "2. Integritas Arsitektur Client-Server: Backend RESTful API Laravel 12 dan basis data MySQL terhubung sempurna dengan aplikasi mobile Flutter melalui otentikasi stateless Bearer Token JWT.\n"
         "3. Efektivitas Dynamic UI Rendering: Konsep antarmuka adaptif berbasis reactive GetX terbukti sukses membedakan hak akses dan menu navigasi antara Siswa Aktif dan Alumni secara real-time.\n"
-        "4. Keselarasan dengan Kebutuhan SMK: Penyediaan modul Portofolio Keahlian (SKPI) 136 unit kompetensi dan modul arsip ijazah digital ber-TTE memberikan nilai tambah nyata bagi SMK Negeri 1 Teladan.\n"
+        "4. Keselarasan dengan Kebutuhan SMK: Penyediaan modul Portofolio Keahlian (SKPI) 136 unit kompetensi dan modul arsip ijazah digital ber-TTE memberikan nilai tambah nyata bagi SMK Negeri 1 Liwa.\n"
         "5. Efisiensi Melalui Otomatisasi: Pemanfaatan scheduled cron job `salut:promote-alumni` dan Firebase Cloud Messaging berhasil meniadakan pemindahan status kelulusan secara manual.\n"
         "6. Kesiapan Operasional Standalone: Aplikasi Flutter berhasil dikompilasi menjadi Standalone Release APK (54.6 MB) dan berjalan mulus 100% pada perangkat fisik HP Samsung Galaxy A25 5G."
     )
