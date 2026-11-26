@@ -98,7 +98,7 @@ class SkillController extends Controller
         if ($denied = $this->denyNonGuru()) return $denied;
 
         $validated = $request->validate([
-            'user_id'         => 'required|exists:users,id',
+            'user_id'         => ['required', \Illuminate\Validation\Rule::exists('users', 'id')->whereIn('role', ['siswa', 'alumni'])],
             'nama_kompetensi' => 'required|string|max:255',
             'kategori'        => 'nullable|string|max:100',
             'level'           => 'nullable|in:Dasar,Terampil,Mahir',
@@ -139,6 +139,8 @@ class SkillController extends Controller
      */
     public function stats(): JsonResponse
     {
+        if ($denied = $this->denyNonGuru()) return $denied;
+
         // Jumlah siswa per jurusan
         $perJurusan = User::whereIn('role', ['siswa','alumni'])
             ->selectRaw('jurusan, COUNT(*) as total')

@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Storage;
  */
 class UserSeeder extends Seeder
 {
-    private const SEKOLAH = 'SMK Negeri 1 Teladan';
+    private const SEKOLAH = 'SMK Negeri 1 Liwa';
     private const JURUSAN = ['TKJ', 'RPL', 'Multimedia'];
 
     // ── Pool nama ────────────────────────────────────────────────────────────

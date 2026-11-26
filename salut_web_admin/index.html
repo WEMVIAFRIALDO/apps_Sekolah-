@@ -3,612 +3,319 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SALUT — Portal Masuk Resmi</title>
-<meta name="description" content="Portal Resmi Admin & Guru SALUT — SMK Negeri 1 Teladan">
-<link rel="stylesheet" href="css/style.css">
+<title>SMK Negeri 1 Liwa — SALUT</title>
+<meta name="description" content="Profil SMK Negeri 1 Liwa, Lampung Barat, dan portal SALUT (Sistem Arsip Lulusan & Tracer Study).">
+<script src="js/theme-init.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html, body {
-    width: 100%;
-    height: 100%;
-    overflow-x: hidden;
-}
-
-body {
-    min-height: 100vh;
-    background-color: #050811;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    color: #F8FAFC;
-    display: flex;
-    position: relative;
-}
-
-/* Ambient Deep Lighting */
-.bg-ambient {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-}
-.ambient-glow-1 {
-    position: absolute;
-    width: 700px;
-    height: 700px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(139, 92, 246, 0.1) 40%, transparent 70%);
-    top: -200px;
-    left: 5%;
-    filter: blur(80px);
-}
-.ambient-glow-2 {
-    position: absolute;
-    width: 650px;
-    height: 650px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, rgba(59, 130, 246, 0.08) 45%, transparent 70%);
-    bottom: -150px;
-    right: 10%;
-    filter: blur(90px);
-}
-
-/* Full Screen Split Layout (No Fake Window Bar / 100% Immersive) */
-.fullscreen-login-wrapper {
-    position: relative;
-    z-index: 10;
-    width: 100vw;
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    background: transparent;
-}
-
-/* Left Hero Section (Full Height 3D Crystal Showcase) */
-.hero-section {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 48px 56px;
-    background-image: url('img/crystal_hero_desktop.jpg');
-    background-size: cover;
-    background-position: center;
-    overflow: hidden;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-}
-.hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(5, 8, 17, 0.45) 0%, rgba(10, 15, 28, 0.2) 40%, rgba(5, 8, 17, 0.8) 100%);
-    pointer-events: none;
-}
-
-.brand-header {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-.brand-logo-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(14px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 24px rgba(99, 102, 241, 0.45);
-}
-.brand-logo-icon img {
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
-}
-.brand-text h3 {
-    font-size: 20px;
-    font-weight: 900;
-    letter-spacing: 0.8px;
-    background: linear-gradient(135deg, #FFFFFF 0%, #C7D2FE 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-.brand-text p {
-    font-size: 12px;
-    color: #94A3B8;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-}
-
-.hero-footer-badge {
-    position: relative;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 18px;
-    border-radius: 30px;
-    background: rgba(10, 15, 28, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(14px);
-    font-size: 12px;
-    color: #CBD5E1;
-    width: fit-content;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-}
-.pulse-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #00F2FE;
-    box-shadow: 0 0 10px #00F2FE;
-}
-
-/* Right Form Section (Floating Frosted Glass Card) */
-.form-section {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 48px 40px;
-    position: relative;
-    background: radial-gradient(circle at 50% 50%, rgba(20, 27, 48, 0.6) 0%, rgba(5, 8, 17, 0.98) 100%);
-    backdrop-filter: blur(10px);
-}
-
-.frosted-glass-card {
-    width: 100%;
-    max-width: 420px;
-    background: rgba(18, 24, 42, 0.68);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 30px;
-    padding: 40px 32px;
-    backdrop-filter: blur(30px) saturate(190%);
-    -webkit-backdrop-filter: blur(30px) saturate(190%);
-    box-shadow: 
-        0 25px 50px rgba(0, 0, 0, 0.6),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        0 0 40px rgba(99, 102, 241, 0.14);
-    transition: transform 0.3s ease, border-color 0.3s ease;
-}
-.frosted-glass-card:hover {
-    border-color: rgba(99, 102, 241, 0.4);
-}
-
-.card-brand {
-    text-align: center;
-    margin-bottom: 28px;
-}
-.card-logo-gem {
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 14px;
-    border-radius: 20px;
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(6, 182, 212, 0.25) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 28px rgba(99, 102, 241, 0.4);
-}
-.card-logo-gem img {
-    width: 42px;
-    height: 42px;
-    object-fit: contain;
-    filter: drop-shadow(0 0 12px rgba(6, 182, 212, 0.5));
-}
-.card-brand h2 {
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: 0.6px;
-    background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-.card-brand p {
-    font-size: 13px;
-    color: #94A3B8;
-    margin-top: 4px;
-    font-weight: 500;
-}
-
-/* Pill Input Style (Exact to Reference) */
-.input-pill-group {
-    position: relative;
-    margin-bottom: 18px;
-}
-.input-pill-box {
-    position: relative;
-    display: flex;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 999px;
-    padding: 0 20px;
-    height: 54px;
-    transition: all 0.25s ease;
-}
-.input-pill-box:focus-within {
-    border-color: #818CF8;
-    background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 0 22px rgba(99, 102, 241, 0.3);
-}
-.pill-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #94A3B8;
-    margin-right: 14px;
-    font-size: 18px;
-    transition: color 0.25s ease;
-}
-.input-pill-box:focus-within .pill-icon {
-    color: #A5B4FC;
-}
-.pill-input {
-    flex: 1;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: #FFFFFF;
-    font-size: 14px;
-    font-family: inherit;
-    font-weight: 500;
-}
-.pill-input::placeholder {
-    color: #64748B;
-    font-size: 13.5px;
-}
-.toggle-eye-btn {
-    background: transparent;
-    border: none;
-    color: #64748B;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px;
-    transition: color 0.2s ease;
-}
-.toggle-eye-btn:hover {
-    color: #CBD5E1;
-}
-
-/* Action Gradient Button with Arrow (Exact to Reference) */
-.btn-gradient-action {
-    width: 100%;
-    height: 54px;
-    border-radius: 999px;
-    border: none;
-    background: linear-gradient(90deg, #6366F1 0%, #8B5CF6 50%, #3B82F6 100%);
-    color: #FFFFFF;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    cursor: pointer;
-    box-shadow: 
-        0 8px 24px rgba(99, 102, 241, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    margin-top: 22px;
-    position: relative;
-    overflow: hidden;
-}
-.btn-gradient-action:hover {
-    transform: translateY(-2px);
-    box-shadow: 
-        0 14px 34px rgba(99, 102, 241, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-.btn-gradient-action:active {
-    transform: translateY(0);
-}
-.btn-gradient-action:disabled {
-    opacity: 0.6;
-    cursor: wait;
-    transform: none;
-}
-.btn-arrow {
-    font-size: 19px;
-    font-weight: 700;
-    transition: transform 0.25s ease;
-}
-.btn-gradient-action:hover .btn-arrow {
-    transform: translateX(4px);
-}
-
-/* Bottom Pagination / Role Selector Dots (Exact to Reference) */
-.bottom-dots-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 26px;
-    padding-top: 8px;
-}
-.role-pill-dot {
-    cursor: pointer;
-    height: 8px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.2);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    border: none;
-    outline: none;
-}
-.role-pill-dot.dot-inactive {
-    width: 8px;
-}
-.role-pill-dot.dot-inactive:hover {
-    background: rgba(255, 255, 255, 0.4);
-    transform: scale(1.2);
-}
-.role-pill-dot.dot-active {
-    width: 28px;
-    background: linear-gradient(90deg, #818CF8, #00F2FE);
-    box-shadow: 0 0 12px rgba(0, 242, 254, 0.6);
-}
-
-/* Role Label Indicator below dots */
-.role-label-text {
-    text-align: center;
-    font-size: 11.5px;
-    color: #94A3B8;
-    margin-top: 8px;
-    font-weight: 600;
-    letter-spacing: 0.4px;
-}
-.role-badge-tag {
-    color: #818CF8;
-    font-weight: 700;
-}
-
-/* Alert Notification */
-.alert-box {
-    display: none;
-    padding: 11px 16px;
-    margin-bottom: 18px;
-    border-radius: 14px;
-    background: rgba(239, 68, 68, 0.15);
-    border: 1px solid rgba(239, 68, 68, 0.35);
-    color: #FCA5A5;
-    font-size: 12.5px;
-    font-weight: 600;
-    text-align: center;
-    animation: fadeIn 0.2s ease;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* Responsive Behavior for smaller screens / tablets */
-@media (max-width: 960px) {
-    .fullscreen-login-wrapper {
-        grid-template-columns: 1fr;
-        height: auto;
-        min-height: 100vh;
-    }
-    .hero-section {
-        min-height: 280px;
-        padding: 32px 24px;
-        border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .form-section {
-        padding: 40px 20px 60px;
-    }
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/crystal.css">
+<link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
+<a class="lp-skip" href="#tentang">Lewati ke isi</a>
 
-<div class="bg-ambient">
-    <div class="ambient-glow-1"></div>
-    <div class="ambient-glow-2"></div>
-</div>
+<!-- 1. Navbar -->
+<header class="topbar lp-topbar">
+  <a class="lp-brand" href="#beranda" aria-label="SMK Negeri 1 Liwa, ke atas">
+    <img class="brand-mark" src="img/logo_salut.png" alt="" width="40" height="40">
+    <span>
+      <span class="lp-brand-name">SMK Negeri 1 Liwa</span>
+      <span class="lp-brand-sub">Lampung Barat</span>
+    </span>
+  </a>
+  <div class="topbar-right-slot">
+    <nav class="lp-nav" aria-label="Bagian halaman">
+      <a href="#tentang">Tentang</a>
+      <a href="#jurusan">Jurusan</a>
+      <a href="#prestasi">Prestasi</a>
+      <a href="#karya">Karya</a>
+      <a href="#ekskul">Ekskul</a>
+      <a href="#salut">SALUT</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <a class="btn btn-primary" href="login.html">Masuk</a>
+    <div id="topbar-theme-slot"></div>
+  </div>
+</header>
 
-<div class="fullscreen-login-wrapper">
-    <!-- Left Hero Section with Full-Height 3D Crystal Visual -->
-    <div class="hero-section">
-        <div class="hero-overlay"></div>
-        
-        <div class="brand-header">
-            <div class="brand-logo-icon">
-                <img src="img/logo_salut.png" alt="SALUT Emblem">
-            </div>
-            <div class="brand-text">
-                <h3>SALUT</h3>
-                <p>SMK NEGERI 1 TELADAN</p>
-            </div>
-        </div>
-
-        <div class="hero-footer-badge">
-            <span class="pulse-dot"></span>
-            <span>Sistem Administrasi Kelulusan & Tracer Study</span>
-        </div>
+<!-- 2. Hero: dua lapis parallax (foto sekolah di belakang, foto siswa di depan) -->
+<section id="beranda" class="lp-hero2" aria-labelledby="hero-judul">
+  <div class="lp-hero-bg" aria-hidden="true">
+    <img src="img/landing/hero-sekolah.jpg" alt="" width="1920" height="1072" fetchpriority="high">
+  </div>
+  <div class="lp-hero-inner">
+    <div class="hero-copy lp-hero-copy">
+      <h1 id="hero-judul" class="hero-title lp-hero-title">SMK Negeri 1 Liwa</h1>
+      <span class="lp-accr"><svg class="icon"><use href="#i-badge-check"/></svg>Terakreditasi A</span>
+      <p class="lp-hero-tag">Siap kerja, siap berkarya, siap menghadapi masa depan.</p>
+      <p class="hero-text">SMK negeri di Padang Dalom, Balik Bukit, Lampung Barat. Di sini juga pintu masuk SALUT, tempat sekolah menyimpan arsip kelulusan dan kabar alumninya.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="login.html"><svg class="icon"><use href="#i-log-out"/></svg>Masuk Admin/Guru</a>
+        <a class="btn btn-ghost" href="#"><svg class="icon"><use href="#i-download"/></svg>Unduh Aplikasi</a>
+      </div>
     </div>
-
-    <!-- Right Glassmorphism Form Card -->
-    <div class="form-section">
-        <div class="frosted-glass-card">
-            <div class="card-brand">
-                <div class="card-logo-gem">
-                    <img src="img/logo_salut.png" alt="SALUT Gem">
-                </div>
-                <h2>SALUT PORTAL</h2>
-                <p id="sub-mode-desc">Akses Resmi Administrator</p>
-            </div>
-
-            <div id="alert" class="alert-box"></div>
-
-            <!-- NISN / Username Pill Input -->
-            <div class="input-pill-group">
-                <div class="input-pill-box">
-                    <div class="pill-icon">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg>
-                    </div>
-                    <input id="inp-nisn" class="pill-input" type="text" placeholder="NISN / ID Pengguna" maxlength="10" autocomplete="username" value="0000000001">
-                </div>
-            </div>
-
-            <!-- Password Pill Input with Toggle Eye -->
-            <div class="input-pill-group">
-                <div class="input-pill-box">
-                    <div class="pill-icon">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                        </svg>
-                    </div>
-                    <input id="inp-pass" class="pill-input" type="password" placeholder="Kata Sandi" autocomplete="current-password" value="admin123">
-                    <button type="button" class="toggle-eye-btn" onclick="togglePasswordVisibility()" aria-label="Toggle password visibility">
-                        <svg id="eye-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                            <circle cx="12" cy="12" r="3"></circle>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Action Button with Gradient and Arrow -->
-            <button id="btn-login" class="btn-gradient-action" onclick="doLogin()">
-                <span id="btn-text">Masuk</span>
-                <span class="btn-arrow">→</span>
-            </button>
-
-            <!-- 3 Bottom Dots for Role Switching (Exact to Reference Mockup) -->
-            <div class="bottom-dots-row">
-                <button class="role-pill-dot dot-active" id="dot-0" onclick="switchRole(0)" title="Akun Admin"></button>
-                <button class="role-pill-dot dot-inactive" id="dot-1" onclick="switchRole(1)" title="Akun Guru"></button>
-                <button class="role-pill-dot dot-inactive" id="dot-2" onclick="switchRole(2)" title="Reset / Manual"></button>
-            </div>
-            <div class="role-label-text">
-                Mode Akses: <span class="role-badge-tag" id="role-tag-name">Administrator</span>
-            </div>
-        </div>
+    <div class="lp-hero-fg">
+      <img class="lp-chars" src="img/landing/hero-karakter.webp" alt="Ilustrasi siswa berkacamata dan siswi berhijab berseragam putih abu-abu" width="695" height="1208">
     </div>
-</div>
+  </div>
+  <a class="lp-scroll-cue" href="#tentang"><span>Gulir</span><svg class="icon"><use href="#i-arrow-right"/></svg><span class="sr-only"> ke Tentang Sekolah</span></a>
+</section>
 
-<script src="js/config.js"></script>
-<script src="js/api.js"></script>
+<main class="lp-main">
+
+  <!-- 3. Tentang -->
+  <section id="tentang" class="lp-section" aria-labelledby="tentang-judul">
+    <div class="section-head"><h2 id="tentang-judul" class="section-title">Tentang Sekolah</h2></div>
+    <div class="lp-about">
+      <div class="lp-about-text">
+        <p class="lp-text">SMK Negeri 1 Liwa berdiri di Jl. KH Ahmad Dahlan No. 077, Padang Dalom, ibu kota Kabupaten Lampung Barat. Sekolah ini terakreditasi A dan pada semester ganjil 2026/2027 mendidik 1.021 siswa bersama 77 guru.</p>
+        <p class="lp-note">NPSN 10803530</p>
+        <!-- Belum terverifikasi dari sumber resmi (disembunyikan atas permintaan CEO): nilai akreditasi 92 (2022), tahun berdiri 2003, daftar ekskul -->
+      </div>
+      <figure class="lp-visi">
+        <blockquote>Menghasilkan lulusan unggul, kompetitif, dan berkarakter Profil Pelajar Pancasila.</blockquote>
+        <figcaption>Visi SMK Negeri 1 Liwa</figcaption>
+      </figure>
+    </div>
+    <div class="lp-misi">
+      <h3 class="card-title">Beberapa misi sekolah</h3>
+      <ul class="lp-list">
+        <li>Menguatkan literasi dan kompetensi IT pada guru dan siswa, sesuai tuntutan revolusi industri 4.0.</li>
+        <li>Mempersiapkan lulusan yang menguasai soft skill dan hard skill.</li>
+        <li>Mempersiapkan lulusan yang mampu bersaing di dunia kerja.</li>
+        <li>Menanamkan budi pekerti yang luhur.</li>
+        <li>Membangun kerja sama dengan DU-DI, lembaga diklat, dan instansi terkait.</li>
+      </ul>
+      <a class="lp-more" href="https://smknegeri1liwa.web.id/profil/visi-misi-4" target="_blank" rel="noopener">Baca 16 misi lengkap di situs sekolah</a>
+    </div>
+  </section>
+
+  <!-- 4. Angka -->
+  <section id="angka" class="lp-section" aria-labelledby="angka-judul">
+    <div class="section-head"><h2 id="angka-judul" class="section-title">Angka sekolah</h2></div>
+    <dl class="lp-figures">
+      <div><dt>Siswa</dt><dd data-count="1021">1.021</dd></div>
+      <div><dt>Guru</dt><dd data-count="77">77</dd></div>
+      <div><dt>Penghargaan tercatat</dt><dd data-count="58">58</dd></div>
+    </dl>
+    <p class="lp-note">Siswa dan guru: Data Sekolah Kemendikdasmen, semester ganjil 2026/2027. Penghargaan: <a href="https://smknegeri1liwa.web.id" target="_blank" rel="noopener">situs SMK Negeri 1 Liwa</a>.</p>
+  </section>
+
+  <!-- 5. Jurusan -->
+  <section id="jurusan" class="lp-section" aria-labelledby="jurusan-judul">
+    <div class="section-head"><h2 id="jurusan-judul" class="section-title">Jurusan</h2></div>
+    <p class="lp-note lp-hint">Foto ilustrasi dari Wikimedia Commons (<a href="img/landing/SUMBER-FOTO.txt" target="_blank" rel="noopener">kredit &amp; lisensi</a>)</p>
+    <div class="lp-pin">
+    <ol class="lp-pin-steps" aria-hidden="true">
+      <li data-code="TKJ">Teknik Komputer &amp; Jaringan</li>
+      <li data-code="RPL">Rekayasa Perangkat Lunak</li>
+      <li data-code="MM">Multimedia</li>
+    </ol>
+    <div class="lp-grid-3 lp-pin-stack">
+      <article class="card lp-media">
+        <div class="lp-gallery" aria-label="Galeri foto jurusan TKJ">
+          <div class="lp-slides" tabindex="0">
+            <img src="img/landing/jurusan-tkj-1.jpg" alt="Rak switch jaringan (foto ilustrasi: Dsimic, CC BY-SA 4.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/jurusan-tkj-2.jpg" alt="Kabel jaringan di rak server (foto ilustrasi: Federal Bureau of Investigation, Public domain, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/jurusan-tkj-3.jpg" alt="Tang crimping RJ45 (foto ilustrasi: No machine-readable author provided. Mag, CC BY-SA 3.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+          </div>
+        </div>
+        <div class="lp-media-body">
+          <div class="lp-meta"><h3 class="card-title">Teknik Komputer &amp; Jaringan</h3><span class="badge badge-accent">TKJ</span></div>
+          <p class="lp-text">Merakit dan merawat komputer, menarik kabel dan mengatur jaringan, sampai menyiapkan server sekolah.</p>
+        </div>
+      </article>
+      <article class="card lp-media">
+        <div class="lp-gallery" aria-label="Galeri foto jurusan RPL">
+          <div class="lp-slides" tabindex="0">
+            <img src="img/landing/jurusan-rpl-1.jpg" alt="Kode program di monitor (foto ilustrasi: Markus Spiske markusspiske, CC0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/jurusan-rpl-2.jpg" alt="Kode CSS di layar (foto ilustrasi: Sai Kiran Anagani _imkiran, CC0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/jurusan-rpl-3.jpg" alt="Laptop berisi kode program (foto ilustrasi: Negative Space, CC0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+          </div>
+        </div>
+        <div class="lp-media-body">
+          <div class="lp-meta"><h3 class="card-title">Rekayasa Perangkat Lunak</h3><span class="badge badge-accent">RPL</span></div>
+          <p class="lp-text">Menulis aplikasi web dan Android: merancang tampilan, menyusun basis data, lalu mengujinya.</p>
+        </div>
+      </article>
+      <article class="card lp-media">
+        <div class="lp-gallery" aria-label="Galeri foto jurusan MM">
+          <div class="lp-slides" tabindex="0">
+            <img src="img/landing/jurusan-mm-1.jpg" alt="Kamera DSLR (foto ilustrasi: Jacek Halicki, CC BY-SA 4.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/jurusan-mm-2.jpg" alt="Aplikasi penyunting video (foto ilustrasi: Fever Dream, CC BY-SA 4.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/jurusan-mm-3.jpg" alt="Menggambar di pen tablet (foto ilustrasi: Piknuz, CC BY-SA 4.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+          </div>
+        </div>
+        <div class="lp-media-body">
+          <div class="lp-meta"><h3 class="card-title">Multimedia</h3><span class="badge badge-accent">MM</span></div>
+          <p class="lp-text">Memotret, menyunting video, dan mendesain poster atau animasi untuk cetak maupun layar.</p>
+        </div>
+      </article>
+    </div>
+    </div>
+  </section>
+
+  <!-- 6. Prestasi (placeholder: ganti gambar di img/landing/) -->
+  <section id="prestasi" class="lp-section" aria-labelledby="prestasi-judul">
+    <div class="section-head"><h2 id="prestasi-judul" class="section-title">Prestasi Siswa</h2></div>
+    <p class="lp-note lp-hint">Prestasi dari berita resmi sekolah. Fotonya masih ilustrasi dari Wikimedia Commons (<a href="img/landing/SUMBER-FOTO.txt" target="_blank" rel="noopener">kredit &amp; lisensi</a>)</p>
+    <div class="lp-hscroll"><div class="lp-htrack">
+      <article class="card lp-media">
+        <div class="lp-gallery" aria-label="Galeri foto prestasi 1">
+          <div class="lp-slides" tabindex="0">
+            <img src="img/landing/prestasi-1-1.jpg" alt="Robot lomba robotik (foto ilustrasi: Noah Wulf, CC BY-SA 4.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/prestasi-1-2.jpg" alt="Robot lomba dan pengendalinya (foto ilustrasi: Noah Wulf, CC BY-SA 4.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/prestasi-1-3.jpg" alt="Arena lomba robotik (foto ilustrasi: Ismart733, CC0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+          </div>
+        </div>
+        <div class="lp-media-body">
+          <h3 class="card-title">15 besar finalis Olimpiade Jaringan Mikrotik Nasional</h3>
+          <div class="lp-meta"><span class="lvl lvl-nas">Nasional</span><span class="lp-year">2026</span><a class="lp-more" href="https://smknegeri1liwa.web.id/berita/baca/wow-wow-wow-sejarah-tercipta-smk-negeri-1-liwa-resmi-tembus-15-besar-finalis-ojm-nasional-2026-dan-siap-guncang-yogyakarta--1790934080" target="_blank" rel="noopener">Baca beritanya</a></div>
+        </div>
+      </article>
+      <article class="card lp-media">
+        <div class="lp-gallery" aria-label="Galeri foto prestasi 2">
+          <div class="lp-slides" tabindex="0">
+            <img src="img/landing/prestasi-2-1.jpg" alt="Deretan piala emas (foto ilustrasi: Steve &amp; Christine, CC BY 2.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/prestasi-2-2.jpg" alt="Medali emas (foto ilustrasi: കാക്കര, CC BY-SA 3.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/prestasi-2-3.jpg" alt="Arena lomba di gedung olahraga (foto ilustrasi: Gracielaaleon, CC0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+          </div>
+        </div>
+        <div class="lp-media-body">
+          <h3 class="card-title">5 besar se-Sumatera, Olimpiade Jaringan Mikrotik</h3>
+          <div class="lp-meta"><span class="lvl lvl-prov">Se-Sumatera</span><span class="lp-year">2026</span><a class="lp-more" href="https://smknegeri1liwa.web.id/berita/baca/wooow-gebrakan-digital-smk-negeri-1-liwa-tembus-top-5-sumatera-di-olimpiade-jaringan-mikrotik-2026--37" target="_blank" rel="noopener">Baca beritanya</a></div>
+        </div>
+      </article>
+      <article class="card lp-media">
+        <div class="lp-gallery" aria-label="Galeri foto prestasi 3">
+          <div class="lp-slides" tabindex="0">
+            <img src="img/landing/prestasi-3-1.jpg" alt="Piala kaca penghargaan (foto ilustrasi: 6989 Kaiser, CC BY-SA 4.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/prestasi-3-2.jpg" alt="Medali kejuaraan (foto ilustrasi: Emptywords, CC BY-SA 4.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/prestasi-3-3.jpg" alt="Deretan piala di atas meja (foto ilustrasi: Collins, Tudor Washington, 1898-1970, ph, CC BY 4.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+          </div>
+        </div>
+        <div class="lp-media-body">
+          <h3 class="card-title">Futsal KONI Expo Lampung Barat</h3>
+          <div class="lp-meta"><span class="lvl lvl-kota">Kabupaten</span><span class="lp-year">2026</span><a class="lp-more" href="https://smknegeri1liwa.web.id/berita/baca/-bangga-siswa-smkn-1-liwa-ukir-prestasi-di-ajang-futsal-koni-expo-lampung-barat-2026-1790320042" target="_blank" rel="noopener">Baca beritanya</a></div>
+        </div>
+      </article>
+    </div>
+    </div>
+  </section>
+
+  <!-- 6b. Karya Siswa (placeholder: ganti img/landing/karya-N.jpg) -->
+  <section id="karya" class="lp-section" aria-labelledby="karya-judul">
+    <div class="section-head"><h2 id="karya-judul" class="section-title">Karya Siswa</h2></div>
+    <p class="lp-note lp-hint">Foto ilustrasi dari Wikimedia Commons (<a href="img/landing/SUMBER-FOTO.txt" target="_blank" rel="noopener">kredit &amp; lisensi</a>)</p>
+    <div class="lp-karya">
+      <figure class="lp-karya-item"><button type="button" class="lp-karya-btn" aria-label="Perbesar foto: Rangkaian Arduino dengan LED"><img src="img/landing/karya-1.jpg" alt="Rangkaian Arduino dengan LED (foto ilustrasi: ChristianSW, CC0, Wikimedia Commons)" width="800" height="800" loading="lazy"></button><figcaption>Rangkaian Arduino dengan LED</figcaption></figure>
+      <figure class="lp-karya-item"><button type="button" class="lp-karya-btn" aria-label="Perbesar foto: Proyek Arduino dalam kotak"><img src="img/landing/karya-2.jpg" alt="Proyek Arduino dalam kotak (foto ilustrasi: Valerio Bozzolan, CC0, Wikimedia Commons)" width="800" height="800" loading="lazy"></button><figcaption>Proyek Arduino dalam kotak</figcaption></figure>
+      <figure class="lp-karya-item"><button type="button" class="lp-karya-btn" aria-label="Perbesar foto: Alat elektronik rakitan"><img src="img/landing/karya-3.jpg" alt="Alat elektronik rakitan (foto ilustrasi: Jtth, CC BY 4.0, Wikimedia Commons)" width="800" height="800" loading="lazy"></button><figcaption>Alat elektronik rakitan</figcaption></figure>
+      <figure class="lp-karya-item"><button type="button" class="lp-karya-btn" aria-label="Perbesar foto: Menyolder papan sirkuit"><img src="img/landing/karya-4.jpg" alt="Menyolder papan sirkuit (foto ilustrasi: Aisart, CC BY-SA 3.0, Wikimedia Commons)" width="800" height="800" loading="lazy"></button><figcaption>Menyolder papan sirkuit</figcaption></figure>
+      <figure class="lp-karya-item"><button type="button" class="lp-karya-btn" aria-label="Perbesar foto: Mengukur rangkaian dengan multimeter"><img src="img/landing/karya-5.jpg" alt="Mengukur rangkaian dengan multimeter (foto ilustrasi: Zeroping, CC BY 4.0, Wikimedia Commons)" width="800" height="800" loading="lazy"></button><figcaption>Mengukur rangkaian dengan multimeter</figcaption></figure>
+      <figure class="lp-karya-item"><button type="button" class="lp-karya-btn" aria-label="Perbesar foto: Patung robot dari barang bekas"><img src="img/landing/karya-6.jpg" alt="Patung robot dari barang bekas (foto ilustrasi: Tausheef Hassan Auntu, CC BY-SA 4.0, Wikimedia Commons)" width="800" height="800" loading="lazy"></button><figcaption>Patung robot dari barang bekas</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 7. Ekstrakurikuler (placeholder) -->
+  <section id="ekskul" class="lp-section" aria-labelledby="ekskul-judul">
+    <div class="section-head"><h2 id="ekskul-judul" class="section-title">Ekstrakurikuler</h2></div>
+    <p class="lp-note lp-hint">Foto ilustrasi dari Wikimedia Commons (<a href="img/landing/SUMBER-FOTO.txt" target="_blank" rel="noopener">kredit &amp; lisensi</a>)</p>
+    <div class="lp-grid-3">
+      <article class="card lp-media">
+        <div class="lp-gallery" aria-label="Galeri foto Pramuka">
+          <div class="lp-slides" tabindex="0">
+            <img src="img/landing/ekskul-pramuka-1.jpg" alt="Papan contoh simpul tali pramuka (foto ilustrasi: Pinhas stern, CC BY-SA 4.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/ekskul-pramuka-2.jpg" alt="Tenda perkemahan (foto ilustrasi: Frettie, CC BY 3.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/ekskul-pramuka-3.jpg" alt="Deretan tenda di bumi perkemahan (foto ilustrasi: Jiří Sedláček - Frettie, CC BY-SA 3.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+          </div>
+        </div>
+        <div class="lp-media-body"><h3 class="card-title">Pramuka</h3></div>
+      </article>
+      <article class="card lp-media">
+        <div class="lp-gallery" aria-label="Galeri foto Paskibra">
+          <div class="lp-slides" tabindex="0">
+            <img src="img/landing/ekskul-paskibra-1.jpg" alt="Siluet pengibaran bendera Merah Putih (foto ilustrasi: Arifedisant, CC BY-SA 4.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/ekskul-paskibra-2.jpg" alt="Upacara pengibaran bendera (foto ilustrasi: sbamueller, CC BY-SA 2.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/ekskul-paskibra-3.jpg" alt="Bendera Merah Putih berkibar (foto ilustrasi: Muhamad Izzul Fiqih, CC BY-SA 4.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+          </div>
+        </div>
+        <div class="lp-media-body"><h3 class="card-title">Paskibra</h3></div>
+      </article>
+      <article class="card lp-media">
+        <div class="lp-gallery" aria-label="Galeri foto Futsal">
+          <div class="lp-slides" tabindex="0">
+            <img src="img/landing/ekskul-futsal-1.jpg" alt="Bola futsal (foto ilustrasi: BugWarp, CC BY-SA 3.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/ekskul-futsal-2.jpg" alt="Lapangan futsal dari atas (foto ilustrasi: ManoBV16, CC0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+            <img src="img/landing/ekskul-futsal-3.jpg" alt="Lapangan futsal (foto ilustrasi: Yoh-Plus, CC BY 4.0, Wikimedia Commons)" width="800" height="500" loading="lazy">
+          </div>
+        </div>
+        <div class="lp-media-body"><h3 class="card-title">Futsal</h3></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 8. Tentang SALUT -->
+  <section id="salut" class="lp-section" aria-labelledby="salut-judul">
+    <div class="section-head"><h2 id="salut-judul" class="section-title">Tentang SALUT</h2></div>
+    <p class="lp-lead">SALUT adalah sistem arsip lulusan dan tracer study milik sekolah. Siswa dan alumni memakainya lewat aplikasi Android; guru dan admin lewat website ini.</p>
+    <dl class="lp-salut">
+      <div><dt>Arsip digital</dt><dd>Ijazah, SKL, dan rapor disimpan per angkatan dan NISN. Hanya pemiliknya yang bisa mengunduh.</dd></div>
+      <div><dt>Portofolio SKPI</dt><dd>Kompetensi dan prestasi siswa dicatat, lalu divalidasi guru.</dd></div>
+      <div><dt>Tracer study</dt><dd>Alumni mengabarkan sedang bekerja, kuliah, atau berwirausaha, supaya sekolah tahu ke mana lulusannya melangkah.</dd></div>
+    </dl>
+  </section>
+
+  <!-- 9. Kontak & peta -->
+  <section id="kontak" class="lp-section" aria-labelledby="kontak-judul">
+    <div class="section-head"><h2 id="kontak-judul" class="section-title">Kontak &amp; Lokasi</h2></div>
+    <div class="lp-grid-2">
+      <article class="card">
+        <ul class="lp-contact">
+          <li><svg class="icon"><use href="#i-map-pin"/></svg><span>Jl. KH Ahmad Dahlan No. 077, Padang Dalom, Kec. Balik Bukit, Kab. Lampung Barat, Lampung</span><button type="button" class="lp-copy" data-copy="Jl. KH Ahmad Dahlan No. 077, Padang Dalom, Kec. Balik Bukit, Kab. Lampung Barat, Lampung" aria-label="Salin alamat">Salin</button></li>
+          <li><svg class="icon"><use href="#i-phone"/></svg><span>Telepon: 0812-8350-1673</span><button type="button" class="lp-copy" data-copy="081283501673" aria-label="Salin nomor telepon">Salin</button></li>
+          <li><svg class="icon"><use href="#i-mail"/></svg><span>Email: smkn1liwa2016@gmail.com</span><button type="button" class="lp-copy" data-copy="smkn1liwa2016@gmail.com" aria-label="Salin email">Salin</button></li>
+          <li><svg class="icon"><use href="#i-globe"/></svg><a href="https://smknegeri1liwa.web.id" target="_blank" rel="noopener">smknegeri1liwa.web.id</a></li>
+        </ul>
+        <p class="lp-note">Sumber: Data Sekolah Kemendikdasmen.</p>
+      </article>
+      <div class="card lp-map" id="peta">
+        <div class="lp-map-fallback">
+          <strong>Peta tidak dimuat</strong>
+          <span>Koordinat: -5.0174, 104.1075</span>
+          <a href="https://www.google.com/maps?q=-5.0174,104.1075" target="_blank" rel="noopener">Buka di Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="lp-footer">
+  <div class="lp-footer-in">
+    <a class="lp-brand" href="#beranda">
+      <img class="brand-mark" src="img/logo_salut.png" alt="" width="40" height="40">
+      <span><span class="lp-brand-name">SMK Negeri 1 Liwa</span><span class="lp-brand-sub">SALUT v1.0</span></span>
+    </a>
+    <p class="lp-note">© <span id="tahun">2026</span> SMK Negeri 1 Liwa. <a href="login.html">Masuk untuk admin dan guru</a></p>
+  </div>
+</footer>
+
+
+<dialog class="lp-lightbox" id="lightbox" aria-label="Foto diperbesar">
+  <figure>
+    <img id="lb-img" src="" alt="">
+    <figcaption><span id="lb-cap"></span> <span id="lb-count" class="lp-year"></span></figcaption>
+  </figure>
+  <button type="button" class="lp-lb-btn lp-lb-close" id="lb-close" aria-label="Tutup">&times;</button>
+  <button type="button" class="lp-lb-btn lp-lb-prev" id="lb-prev" aria-label="Foto sebelumnya"><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+  <button type="button" class="lp-lb-btn lp-lb-next" id="lb-next" aria-label="Foto berikutnya"><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+</dialog>
+
+<script src="js/vendor/gsap-3.12.5/gsap.min.js"></script>
+<script src="js/vendor/gsap-3.12.5/ScrollTrigger.min.js"></script>
 <script src="js/auth.js"></script>
-<script>
-// Redirect jika sudah login
-if (localStorage.getItem('salut_token')) window.location.href = 'dashboard.html';
-
-const btnLogin  = document.getElementById('btn-login');
-const btnText   = document.getElementById('btn-text');
-const alertEl   = document.getElementById('alert');
-const inpNisn   = document.getElementById('inp-nisn');
-const inpPass   = document.getElementById('inp-pass');
-const eyeIcon   = document.getElementById('eye-icon');
-const subDesc   = document.getElementById('sub-mode-desc');
-const roleTag   = document.getElementById('role-tag-name');
-
-let currentRoleIndex = 0;
-const rolesConfig = [
-    { name: 'Administrator', nisn: '0000000001', pass: 'admin123', desc: 'Akses Penuh Administrator' },
-    { name: 'Dewan Guru', nisn: '0000000002', pass: 'guru123', desc: 'Akses Verifikasi Nilai & Prestasi' },
-    { name: 'Kustom / Input Manual', nisn: '', pass: '', desc: 'Masukkan Kredensial Pribadi' }
-];
-
-function switchRole(index) {
-    currentRoleIndex = index;
-    for (let i = 0; i < 3; i++) {
-        const dot = document.getElementById(`dot-${i}`);
-        if (i === index) {
-            dot.className = 'role-pill-dot dot-active';
-        } else {
-            dot.className = 'role-pill-dot dot-inactive';
-        }
-    }
-    const conf = rolesConfig[index];
-    roleTag.textContent = conf.name;
-    subDesc.textContent = conf.desc;
-    if (index < 2) {
-        inpNisn.value = conf.nisn;
-        inpPass.value = conf.pass;
-    } else {
-        inpNisn.value = '';
-        inpPass.value = '';
-        inpNisn.focus();
-    }
-    alertEl.style.display = 'none';
-}
-
-function togglePasswordVisibility() {
-    if (inpPass.type === 'password') {
-        inpPass.type = 'text';
-        eyeIcon.innerHTML = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>`;
-    } else {
-        inpPass.type = 'password';
-        eyeIcon.innerHTML = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
-    }
-}
-
-inpPass.addEventListener('keydown', e => {
-    if (e.key === 'Enter') doLogin();
-});
-inpNisn.addEventListener('keydown', e => {
-    if (e.key === 'Enter') inpPass.focus();
-});
-
-async function doLogin() {
-    const nisn = inpNisn.value.trim();
-    const pass = inpPass.value;
-    alertEl.style.display = 'none';
-
-    if (!nisn || !pass) {
-        showAlert('NISN dan kata sandi wajib diisi.');
-        return;
-    }
-
-    btnLogin.disabled = true;
-    btnText.textContent = 'Memverifikasi...';
-
-    try {
-        const res = await Api.post('/login', { nisn, password: pass });
-        if (!res.success) {
-            showAlert(res.message || 'Login gagal.');
-            return;
-        }
-
-        if (!['admin', 'guru'].includes(res.user.role)) {
-            showAlert('Akses ditolak. Portal ini khusus Admin & Guru.');
-            return;
-        }
-        Auth.login(res.token, res.user);
-    } catch(e) {
-        showAlert(e.message || 'NISN atau kata sandi tidak sesuai.');
-    } finally {
-        btnLogin.disabled = false;
-        btnText.textContent = 'Masuk';
-    }
-}
-
-function showAlert(msg) {
-    alertEl.textContent = msg;
-    alertEl.style.display = 'block';
-}
-</script>
+<script src="js/landing.js"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 ///     "email": "budi@siswa.sch.id",
 ///     "phone": "+62812...",
 ///     "role": "siswa",          // 'siswa' | 'alumni' | 'guru' | 'admin'
-///     "school": "SMA N 1 Teladan",
+///     "school": "SMK Negeri 1 Liwa",
 ///     "class": "XII IPA 3",
 ///     "angkatan": "2024",
 ///     "joined_at": "2021-07-15"

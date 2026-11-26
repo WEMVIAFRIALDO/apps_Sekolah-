@@ -6,8 +6,10 @@
 <script src="js/theme-init.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
+<!-- Tema Crystal Soft + susunan dashboard baru. Hapus baris di bawah untuk kembali ke tampilan datar lama. -->
+<link rel="stylesheet" href="css/crystal.css">
 <script src="js/chart.umd.min.js"></script>
 <script src="js/charts.js"></script>
 </head>
@@ -19,7 +21,7 @@
       <img class="brand-mark" src="img/logo_salut.png" alt="">
       <div>
         <p class="brand-role" id="sidebar-role-label">Admin Panel</p>
-        <span class="brand-sub">v1.0 • SMK 1 Teladan</span>
+        <span class="brand-sub">v1.0 • SMK 1 Liwa</span>
       </div>
     </div>
     <nav class="nav-section" id="sidebar-nav" aria-label="Menu">
@@ -53,21 +55,137 @@
         <button type="button" class="btn btn-ghost btn-sm" onclick="loadStats()">Coba lagi</button>
       </div>
 
-      <!-- Ringkasan: satu blok tindakan, sisanya deretan angka -->
-      <section class="overview" aria-label="Ringkasan">
-        <div class="card pending-panel">
-          <p class="pending-label">Prestasi menunggu validasi</p>
-          <p class="pending-value" id="stat-pending" data-count>—</p>
-          <p class="pending-hint">Prestasi yang dikirim siswa dan belum divalidasi.</p>
-          <a class="btn btn-primary" href="prestasi.html">Buka validasi prestasi <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <!-- Banner sambutan (ramping) -->
+      <section class="hero-banner hero-slim" aria-label="Sambutan">
+        <div class="hero-copy">
+          <p class="hero-kicker">Ringkasan hari ini</p>
+          <h2 class="hero-title" id="hero-greeting">Selamat datang</h2>
+          <p class="hero-text">Pantau kelulusan, validasi prestasi siswa, dan perkembangan tracer study alumni SMK Negeri 1 Liwa dalam satu tempat.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="prestasi.html">Validasi prestasi <span class="hero-pill" id="hero-pending">0</span></a>
+            <a class="btn btn-ghost" href="students.html">Kelola siswa &amp; alumni</a>
+          </div>
         </div>
-        <dl class="card kpi-list">
-          <div class="kpi"><dt class="kpi-label">Siswa aktif</dt><dd class="kpi-value" id="stat-siswa" data-count>—</dd></div>
-          <div class="kpi"><dt class="kpi-label">Alumni</dt><dd class="kpi-value" id="stat-alumni" data-count>—</dd></div>
-          <div class="kpi"><dt class="kpi-label">Kompetensi keahlian</dt><dd class="kpi-value" id="stat-skills" data-count>—</dd></div>
-          <div class="kpi"><dt class="kpi-label">Tracer study terisi</dt><dd class="kpi-value" id="stat-tracer" data-count>—</dd></div>
-        </dl>
+        <div class="hero-art" aria-hidden="true"><img src="img/hero_crystal.jpg" alt=""></div>
       </section>
+
+      <!-- Deretan 6 kartu angka -->
+      <section class="kpi-row" aria-label="Ringkasan">
+        <div class="kpi-card">
+          <span class="kpi-icon kpi-icon--violet"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+          <div><p class="kpi-label">Siswa aktif</p><p class="kpi-value" id="stat-siswa" data-count>—</p><p class="kpi-sub" id="sub-siswa">&nbsp;</p></div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-icon kpi-icon--cyan"><svg class="icon" aria-hidden="true"><use href="#i-graduation"/></svg></span>
+          <div><p class="kpi-label">Alumni</p><p class="kpi-value" id="stat-alumni" data-count>—</p><p class="kpi-sub" id="sub-alumni">&nbsp;</p></div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-icon kpi-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+          <div><p class="kpi-label">Guru</p><p class="kpi-value" id="stat-guru" data-count>—</p><p class="kpi-sub">Validator prestasi</p></div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-icon kpi-icon--green"><svg class="icon" aria-hidden="true"><use href="#i-badge-check"/></svg></span>
+          <div><p class="kpi-label">Prestasi disetujui</p><p class="kpi-value" id="stat-approved" data-count>—</p><p class="kpi-sub" id="sub-approved">&nbsp;</p></div>
+        </div>
+        <a class="kpi-card kpi-card--alert" href="prestasi.html">
+          <span class="kpi-icon kpi-icon--amber"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <div><p class="kpi-label">Menunggu validasi</p><p class="kpi-value" id="stat-pending" data-count>—</p><p class="kpi-sub">Tinjau sekarang →</p></div>
+        </a>
+        <div class="kpi-card">
+          <span class="kpi-icon kpi-icon--rose"><svg class="icon" aria-hidden="true"><use href="#i-chart-bar"/></svg></span>
+          <div><p class="kpi-label">Tracer study terisi</p><p class="kpi-value" id="stat-tracer" data-count>—</p><p class="kpi-sub" id="sub-tracer">&nbsp;</p></div>
+        </div>
+      </section>
+
+      <!-- Panel filter: berlaku untuk widget prestasi -->
+      <section class="card filter-bar" aria-label="Filter prestasi">
+        <div class="filter-title">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <div><strong>Prestasi dan kompetensi</strong><span id="filter-note">Menampilkan semua data</span></div>
+        </div>
+        <div class="filter-fields">
+          <label class="filter-field"><span>Tahun prestasi</span>
+            <select id="f-tahun" class="form-input form-select"><option value="">Semua tahun</option></select></label>
+          <label class="filter-field"><span>Tingkat</span>
+            <select id="f-tingkat" class="form-input form-select"><option value="">Semua tingkat</option></select></label>
+          <label class="filter-field"><span>Jurusan</span>
+            <select id="f-jurusan" class="form-input form-select"><option value="">Semua jurusan</option></select></label>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-primary" id="btn-apply">Terapkan</button>
+            <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+            <button type="button" class="btn btn-ghost" id="btn-export"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Ekspor CSV</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Baris A: status validasi, tren per tahun, per tingkat -->
+      <div class="grid-a">
+        <section class="card">
+          <div class="card-head"><h3 class="card-title">Status validasi prestasi</h3><p class="card-sub">Persentase prestasi yang sudah disetujui</p></div>
+          <div class="donut-wrap">
+            <div class="donut-canvas"><canvas id="chartStatus" role="img" aria-label="Diagram status validasi prestasi"></canvas></div>
+            <ul class="legend-list" id="legend-status"></ul>
+          </div>
+          <p class="chart-empty" id="empty-status" hidden>Belum ada prestasi untuk filter ini.</p>
+        </section>
+        <section class="card">
+          <div class="card-head"><h3 class="card-title">Tren prestasi per tahun</h3><p class="card-sub">Diajukan dibanding disetujui</p></div>
+          <div class="chart-box chart-box--sm"><canvas id="chartTren" role="img" aria-label="Grafik tren prestasi per tahun"></canvas></div>
+          <p class="chart-empty" id="empty-tren" hidden>Belum ada data tren.</p>
+        </section>
+        <section class="card">
+          <div class="card-head"><h3 class="card-title">Prestasi berdasarkan tingkat</h3><p class="card-sub">Prestasi yang sudah divalidasi</p></div>
+          <div class="chart-box chart-box--sm"><canvas id="chartTingkat" role="img" aria-label="Diagram prestasi per tingkat"></canvas></div>
+          <p class="chart-empty" id="empty-tingkat" hidden>Belum ada prestasi tervalidasi.</p>
+        </section>
+      </div>
+
+      <!-- Baris B: tabel dan daftar -->
+      <div class="grid-b">
+        <section class="card card-table grid-b-main">
+          <div class="card-head pad"><h3 class="card-title">Siswa berprestasi (Top 10)</h3><p class="card-sub">Berdasarkan jumlah prestasi yang sudah divalidasi</p></div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th style="width:44px">#</th><th>Nama</th><th>Kelas</th><th class="num">Prestasi</th><th>Tingkat tertinggi</th></tr></thead>
+              <tbody id="tbl-top"><tr><td colspan="5" class="text-muted">Memuat data...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card card-table">
+          <div class="card-head pad"><h3 class="card-title">Rekap per jurusan</h3><p class="card-sub">Siswa, alumni, dan prestasi tervalidasi</p></div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Jurusan</th><th class="num">Siswa</th><th class="num">Alumni</th><th class="num">Prestasi</th></tr></thead>
+              <tbody id="tbl-rekap"><tr><td colspan="4" class="text-muted">Memuat data...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h3 class="card-title">Prestasi terbaru</h3><p class="card-sub">Lima prestasi terakhir yang divalidasi</p></div>
+          <ul class="feed" id="feed-terbaru"><li class="text-muted">Memuat data...</li></ul>
+          <a class="feed-more" href="prestasi.html">Lihat semua prestasi <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </section>
+      </div>
+
+      <!-- Baris C: kompetensi dan ringkasan -->
+      <div class="grid-c">
+        <section class="card">
+          <div class="card-head"><h3 class="card-title">Kompetensi per tahun pelajaran</h3><p class="card-sub">Sertifikasi kompetensi keahlian yang tercatat</p></div>
+          <div class="chart-box chart-box--sm"><canvas id="chartKompTahun" role="img" aria-label="Diagram kompetensi per tahun pelajaran"></canvas></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h3 class="card-title">Level kompetensi</h3><p class="card-sub">Dasar, terampil, dan mahir</p></div>
+          <div class="donut-wrap">
+            <div class="donut-canvas"><canvas id="chartKompLevel" role="img" aria-label="Diagram level kompetensi"></canvas></div>
+            <ul class="legend-list" id="legend-level"></ul>
+          </div>
+        </section>
+        <section class="card summary-card">
+          <div class="card-head"><h3 class="card-title">Ringkasan</h3><p class="card-sub">Dihitung otomatis dari data di atas</p></div>
+          <p class="summary-text" id="sum-text">Memuat ringkasan...</p>
+          <ul class="summary-chips" id="sum-chips"></ul>
+        </section>
+      </div>
 
       <div class="section-head">
         <h2 class="section-title">Kejuruan dan lulusan</h2>
@@ -108,23 +226,6 @@
         </section>
       </div>
 
-      <div class="charts-grid">
-        <section class="card">
-          <div class="card-head">
-            <h3 class="card-title">Distribusi pengguna</h3>
-            <p class="card-sub">Siswa, alumni, dan guru</p>
-          </div>
-          <div class="chart-box"><canvas id="chartUsers" role="img" aria-label="Diagram distribusi pengguna"></canvas></div>
-        </section>
-        <section class="card">
-          <div class="card-head">
-            <h3 class="card-title">Status validasi prestasi</h3>
-            <p class="card-sub">Pending dan terverifikasi</p>
-          </div>
-          <div class="chart-box"><canvas id="chartPrestasi" role="img" aria-label="Diagram status validasi prestasi"></canvas></div>
-        </section>
-      </div>
-
       <section class="card" style="margin-top: var(--s4);">
         <div class="card-head"><h3 class="card-title">Pintasan</h3></div>
         <nav class="link-list" aria-label="Pintasan">
@@ -157,144 +258,389 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
-// User greeting
+// Sapaan
 const user = Auth.user();
+// Halaman Siswa & Alumni hanya untuk Admin: sembunyikan tautan ke sana bagi Guru
+if (user && user.role !== 'admin') {
+    document.querySelectorAll('a[href="students.html"]').forEach(a => { a.style.display = 'none'; });
+}
 if (user) {
     const hr = new Date().getHours();
     const greet = hr < 11 ? 'Selamat pagi' : hr < 15 ? 'Selamat siang' : hr < 18 ? 'Selamat sore' : 'Selamat malam';
-    document.getElementById('greeting').textContent = `${greet}, ${user.name}`;
+    document.getElementById('hero-greeting').innerHTML = `${UI.esc(greet)},<br><span class="hero-name">${UI.esc(user.name)}</span>`;
     document.getElementById('user-avatar').textContent = user.name.charAt(0).toUpperCase();
 }
 
-function rankItem(index, name, total, pct) {
+// ── Util ─────────────────────────────────────────────────────────────
+const $ = (id) => document.getElementById(id);
+const num = (v) => Number(v || 0);
+const fmt = (v) => num(v).toLocaleString('id-ID');
+const pct = (a, b) => (b > 0 ? Math.round((a / b) * 100) : 0);
+const cssv = (n) => ChartTheme.cssVar(n);
+function hexA(hex, a) {
+    const h = (hex || '#000').replace('#', '');
+    const f = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+    return `rgba(${parseInt(f.slice(0,2),16)},${parseInt(f.slice(2,4),16)},${parseInt(f.slice(4,6),16)},${a})`;
+}
+function showEmpty(id, isEmpty, boxSelector) {
+    const msg = $('empty-' + id);
+    if (msg) msg.hidden = !isEmpty;
+    const box = document.querySelector(boxSelector);
+    if (box) box.style.display = isEmpty ? 'none' : '';
+}
+
+// Warna tingkat prestasi (dipakai grafik dan lencana)
+const TINGKAT = {
+    'Internasional':         { v: '--chart-4', cls: 'lvl-int'  },
+    'Nasional':              { v: '--chart-3', cls: 'lvl-nas'  },
+    'Provinsi':              { v: '--chart-1', cls: 'lvl-prov' },
+    'Kota / Madya':          { v: '--chart-2', cls: 'lvl-kota' },
+    'Kecamatan / Kabupaten': { v: '--chart-5', cls: 'lvl-kec'  }
+};
+const tingkatBadge = (t) => `<span class="lvl ${(TINGKAT[t] || {}).cls || ''}">${UI.esc(t)}</span>`;
+
+// ── Gaya grafik "Crystal Soft" ───────────────────────────────────────
+const centerText = {
+    id: 'centerText',
+    afterDraw(chart, args, opts) {
+        if (!opts || opts.text === undefined) return;
+        const a = chart.chartArea;
+        const x = (a.left + a.right) / 2, y = (a.top + a.bottom) / 2;
+        const ctx = chart.ctx;
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = cssv('--text');
+        ctx.font = '600 28px ' + cssv('--font-mono');
+        ctx.fillText(String(opts.text), x, y - 7);
+        ctx.fillStyle = cssv('--text-muted');
+        ctx.font = '11.5px ' + cssv('--font-ui');
+        ctx.fillText(opts.label || '', x, y + 16);
+        ctx.restore();
+    }
+};
+// Teks "n (x%)" di ujung batang horizontal
+const endLabels = {
+    id: 'endLabels',
+    afterDatasetsDraw(chart) {
+        const ctx = chart.ctx;
+        const data = chart.data.datasets[0].data.map(num);
+        const total = data.reduce((s, n) => s + n, 0) || 1;
+        ctx.save();
+        ctx.fillStyle = cssv('--text');
+        ctx.font = '500 12px ' + cssv('--font-mono');
+        ctx.textBaseline = 'middle';
+        chart.getDatasetMeta(0).data.forEach((bar, i) => ctx.fillText(`${data[i]} (${Math.round(data[i] / total * 100)}%)`, bar.x + 8, bar.y));
+        ctx.restore();
+    }
+};
+function crystalChartDefaults() {
+    const tt = Chart.defaults.plugins.tooltip;
+    tt.backgroundColor = cssv('--surface-raised');
+    tt.borderColor = cssv('--line-strong');
+    tt.borderWidth = 1;
+    tt.titleColor = cssv('--text');
+    tt.bodyColor = cssv('--text-muted');
+    tt.padding = 12;
+    tt.cornerRadius = 12;
+    tt.boxPadding = 4;
+    tt.usePointStyle = true;
+    Chart.defaults.animation.duration = 1000;
+    Chart.defaults.animation.easing = 'easeOutQuart';
+}
+crystalChartDefaults();
+const prevThemeChange = window.onThemeChange;
+window.onThemeChange = (t) => {
+    if (prevThemeChange) prevThemeChange(t);
+    crystalChartDefaults();
+    Object.values(Chart.instances).forEach(c => c.update('none'));
+};
+const baseOptions = ChartTheme.baseOptions;
+const axisTick = { color: () => cssv('--chart-tick') };
+const barScales = {
+    x: { grid: { display: false }, border: { display: false }, ticks: { padding: 8, ...axisTick } },
+    y: { beginAtZero: true, border: { display: false }, grid: { drawTicks: false, color: () => cssv('--chart-grid') }, ticks: { padding: 10, precision: 0, ...axisTick } }
+};
+function areaFill(varName) {
+    return (context) => {
+        const c = context.chart;
+        if (!c.chartArea) return 'transparent';
+        const g = c.ctx.createLinearGradient(0, c.chartArea.top, 0, c.chartArea.bottom);
+        g.addColorStop(0, hexA(cssv(varName), 0.38));
+        g.addColorStop(1, hexA(cssv(varName), 0));
+        return g;
+    };
+}
+function legendHtml(items) {
+    return items.map(i => `<li><span class="dot" style="background:${i.color}"></span><span class="lg-name">${UI.esc(i.label)}</span><span class="lg-val">${fmt(i.value)} <em>(${i.pct}%)</em></span></li>`).join('');
+}
+
+function rankItem(index, name, total, p) {
     return `
         <div class="rank-item">
             <span class="rank-no">${index + 1}</span>
             <span class="rank-name">${UI.esc(name)}</span>
             <span class="rank-count">${total} alumni</span>
-            <div class="rank-bar"><span style="width:${pct}%"></span></div>
+            <div class="rank-bar"><span style="width:${p}%"></span></div>
         </div>`;
 }
 
-// Load stats
-async function loadStats() {
-    document.getElementById('dash-error').hidden = true;
-    try {
-        const res = await Api.get('/admin/stats');
-        const d = res.data;
-        document.getElementById('stat-siswa').textContent   = d.total_siswa;
-        document.getElementById('stat-alumni').textContent  = d.total_alumni;
-        document.getElementById('stat-skills').textContent  = d.total_kompetensi || 0;
-        document.getElementById('stat-pending').textContent = d.prestasi_pending;
-        document.getElementById('stat-tracer').textContent  = d.tracer_filled;
+// ── Filter ───────────────────────────────────────────────────────────
+let filtersReady = false;
+function fillFilters(opt) {
+    if (filtersReady || !opt) return;
+    filtersReady = true;
+    const fill = (id, list) => { const el = $(id); list.forEach(v => el.insertAdjacentHTML('beforeend', `<option value="${UI.esc(String(v))}">${UI.esc(String(v))}</option>`)); };
+    fill('f-tahun', opt.tahun || []);
+    fill('f-tingkat', opt.tingkat || []);
+    fill('f-jurusan', opt.jurusan || []);
+}
+function currentQuery() {
+    const p = new URLSearchParams();
+    ['tahun', 'tingkat', 'jurusan'].forEach(k => { const v = $('f-' + k).value; if (v) p.set(k, v); });
+    return p.toString();
+}
+function filterText() {
+    const parts = [];
+    if ($('f-tahun').value) parts.push('tahun ' + $('f-tahun').value);
+    if ($('f-tingkat').value) parts.push('tingkat ' + $('f-tingkat').value);
+    if ($('f-jurusan').value) parts.push('jurusan ' + $('f-jurusan').value);
+    return parts.join(', ');
+}
+$('btn-apply').addEventListener('click', () => loadStats());
+$('btn-reset').addEventListener('click', () => { ['f-tahun', 'f-tingkat', 'f-jurusan'].forEach(id => $(id).value = ''); loadStats(); });
+['f-tahun', 'f-tingkat', 'f-jurusan'].forEach(id => $(id).addEventListener('change', () => loadStats()));
 
-        if (d.prestasi_pending > 0) {
-            const badge = document.getElementById('badge-pending');
-            if (badge) {
-                badge.textContent = d.prestasi_pending;
-                badge.style.display = 'inline';
-            }
+// ── Ekspor ringkasan (CSV) dari data yang sedang tampil ───────────────
+let lastData = null;
+$('btn-export').addEventListener('click', () => {
+    if (!lastData) return;
+    const d = lastData, rows = [];
+    const add = (...cols) => rows.push(cols.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(','));
+    add('Ringkasan SALUT', new Date().toLocaleString('id-ID')); add('Filter', filterText() || 'Semua data'); add();
+    add('Ringkasan angka'); add('Siswa aktif', d.total_siswa); add('Alumni', d.total_alumni); add('Guru', d.total_guru);
+    add('Prestasi disetujui', d.prestasi_approved); add('Menunggu validasi', d.prestasi_pending); add('Tracer terisi', d.tracer_filled); add();
+    add('Prestasi per tingkat (tervalidasi)'); add('Tingkat', 'Jumlah'); d.prestasi_per_tingkat.forEach(r => add(r.tingkat, r.total)); add();
+    add('Prestasi per tahun'); add('Tahun', 'Diajukan', 'Disetujui'); d.prestasi_per_tahun.forEach(r => add(r.tahun, r.diajukan, r.disetujui)); add();
+    add('Siswa berprestasi (Top 10)'); add('Nama', 'NISN', 'Kelas', 'Prestasi', 'Tingkat tertinggi'); d.top_siswa.forEach(r => add(r.nama, r.nisn, r.kelas, r.total, r.tingkat_tertinggi)); add();
+    add('Rekap per jurusan'); add('Jurusan', 'Siswa', 'Alumni', 'Prestasi'); d.rekap_jurusan.forEach(r => add(r.jurusan, r.siswa, r.alumni, r.prestasi));
+    const blob = new Blob(['﻿' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `ringkasan-salut-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+// ── Render widget ────────────────────────────────────────────────────
+function renderKpis(d) {
+    $('stat-siswa').textContent    = d.total_siswa;
+    $('stat-alumni').textContent   = d.total_alumni;
+    $('stat-guru').textContent     = d.total_guru;
+    $('stat-approved').textContent = d.prestasi_approved;
+    $('stat-pending').textContent  = d.prestasi_pending;
+    $('stat-tracer').textContent   = d.tracer_filled;
+    $('hero-pending').textContent  = d.prestasi_pending;
+    const totalPrestasi = num(d.prestasi_approved) + num(d.prestasi_pending) + num(d.prestasi_rejected);
+    $('sub-siswa').textContent    = `${(d.siswa_per_jurusan || []).length} jurusan`;
+    $('sub-alumni').textContent   = `${pct(d.tracer_filled, d.total_alumni)}% sudah mengisi tracer`;
+    $('sub-approved').textContent = `${pct(d.prestasi_approved, totalPrestasi)}% dari ${fmt(totalPrestasi)} diajukan`;
+    $('sub-tracer').textContent   = `dari ${fmt(d.total_alumni)} alumni`;
+    const badge = $('badge-pending');
+    if (badge && d.prestasi_pending > 0) { badge.textContent = d.prestasi_pending; badge.style.display = 'inline'; }
+}
+
+function renderStatus(d) {
+    const get = (s) => num((d.prestasi_status.find(r => r.status === s) || {}).total);
+    const items = [
+        { label: 'Disetujui', value: get('Approved'), v: '--chart-5' },
+        { label: 'Menunggu',  value: get('Pending'),  v: '--chart-3' },
+        { label: 'Ditolak',   value: get('Rejected'), v: '--chart-4' }
+    ];
+    const total = items.reduce((s, i) => s + i.value, 0);
+    showEmpty('status', total === 0, '#chartStatus');
+    document.querySelector('#chartStatus').closest('.donut-wrap').style.display = total === 0 ? 'none' : '';
+    if (total === 0) { $('legend-status').innerHTML = ''; return; }
+    ChartTheme.make('chartStatus', {
+        type: 'doughnut',
+        data: { labels: items.map(i => i.label), datasets: [{ data: items.map(i => i.value), paletteVars: items.map(i => i.v), borderWidth: 0, spacing: 3, borderRadius: 7, hoverOffset: 6 }] },
+        plugins: [centerText],
+        options: { ...baseOptions, cutout: '72%', plugins: { legend: { display: false }, centerText: { text: pct(items[0].value, total) + '%', label: 'disetujui' } } }
+    }, 'Status validasi prestasi: ' + items.map(i => `${i.label} ${i.value}`).join(', '));
+    $('legend-status').innerHTML = legendHtml(items.map(i => ({ label: i.label, value: i.value, pct: pct(i.value, total), color: cssv(i.v) })));
+}
+
+function renderTren(d) {
+    const rows = d.prestasi_per_tahun || [];
+    showEmpty('tren', rows.length === 0, '#chartTren');
+    if (!rows.length) return;
+    const line = (label, key, varName) => ({
+        label, data: rows.map(r => num(r[key])),
+        borderColor: () => cssv(varName), backgroundColor: areaFill(varName), fill: true, tension: 0.38, borderWidth: 3,
+        pointRadius: 5, pointHoverRadius: 7, pointBorderWidth: 2,
+        pointBackgroundColor: () => cssv('--surface'), pointBorderColor: () => cssv(varName)
+    });
+    ChartTheme.make('chartTren', {
+        type: 'line',
+        data: { labels: rows.map(r => String(r.tahun)), datasets: [line('Diajukan', 'diajukan', '--chart-1'), line('Disetujui', 'disetujui', '--chart-2')] },
+        options: {
+            ...baseOptions, interaction: { mode: 'index', intersect: false },
+            scales: { x: { grid: { display: false }, border: { display: false }, ticks: axisTick }, y: barScales.y },
+            plugins: { legend: { position: 'top', align: 'end', labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, boxHeight: 8 } } }
         }
+    }, 'Tren prestasi per tahun: ' + rows.map(r => `${r.tahun} diajukan ${r.diajukan}, disetujui ${r.disetujui}`).join('; '));
+}
 
-        const baseOptions = ChartTheme.baseOptions;
-        const barScales = ChartTheme.barScales;
-
-        // 1. Chart Jurusan Siswa SMK (satu warna: data berurutan, bukan kategori)
-        if (d.siswa_per_jurusan && d.siswa_per_jurusan.length > 0) {
-            const jurusanLabels = d.siswa_per_jurusan.map(item => item.jurusan);
-            const jurusanData   = d.siswa_per_jurusan.map(item => item.total);
-
-            ChartTheme.make('chartJurusan', {
-                type: 'bar',
-                data: {
-                    labels: jurusanLabels,
-                    datasets: [{
-                        label: 'Siswa Aktif',
-                        data: jurusanData,
-                        paletteVars: jurusanLabels.map(() => '--chart-1'),
-                        borderRadius: 4,
-                        borderSkipped: false
-                    }]
-                },
-                options: { ...baseOptions, scales: barScales, plugins: { legend: { display: false } } }
-            }, 'Diagram batang jumlah siswa per jurusan: ' + jurusanLabels.map((l, i) => `${l} ${jurusanData[i]}`).join(', '));
+function renderTingkat(d) {
+    const rows = d.prestasi_per_tingkat || [];
+    showEmpty('tingkat', rows.length === 0, '#chartTingkat');
+    if (!rows.length) return;
+    ChartTheme.make('chartTingkat', {
+        type: 'bar',
+        data: { labels: rows.map(r => r.tingkat), datasets: [{ data: rows.map(r => num(r.total)), paletteVars: rows.map(r => (TINGKAT[r.tingkat] || {}).v || '--chart-6'), borderRadius: 8, borderSkipped: false, barThickness: 18 }] },
+        plugins: [endLabels],
+        options: {
+            ...baseOptions, indexAxis: 'y', layout: { padding: { right: 74 } },
+            scales: {
+                x: { display: false, beginAtZero: true },
+                y: { grid: { display: false }, border: { display: false },
+                     ticks: { padding: 6, ...axisTick, callback(v) { const l = this.getLabelForValue(v); return l === 'Kecamatan / Kabupaten' ? 'Kec. / Kab.' : l; } } }
+            },
+            plugins: { legend: { display: false } }
         }
+    }, 'Prestasi per tingkat: ' + rows.map(r => `${r.tingkat} ${r.total}`).join(', '));
+}
 
-        // 2. Chart Sebaran Status Tracer Alumni
-        if (d.tracer_status && d.tracer_status.length > 0) {
-            const tracerLabels = d.tracer_status.map(item => item.status);
-            const tracerData   = d.tracer_status.map(item => item.total);
+function renderTables(d) {
+    const medal = ['gold', 'silver', 'bronze'];
+    $('tbl-top').innerHTML = (d.top_siswa || []).length ? d.top_siswa.map((s, i) => `
+        <tr>
+            <td><span class="rank-pill ${i < 3 ? 'rank-' + medal[i] : ''}">${i + 1}</span></td>
+            <td><div class="cell-person"><span class="avatar-sm">${UI.esc((s.nama || '?').charAt(0).toUpperCase())}</span>
+                <div><div class="cell-name">${UI.esc(s.nama)}</div><div class="cell-sub mono">${UI.esc(s.nisn)}</div></div></div></td>
+            <td>${UI.esc(s.kelas)}</td>
+            <td class="num">${fmt(s.total)}</td>
+            <td>${tingkatBadge(s.tingkat_tertinggi)}</td>
+        </tr>`).join('') : '<tr><td colspan="5" class="text-muted">Belum ada prestasi tervalidasi untuk filter ini.</td></tr>';
 
-            ChartTheme.make('chartTracer', {
-                type: 'doughnut',
-                data: {
-                    labels: tracerLabels,
-                    datasets: [{
-                        data: tracerData,
-                        paletteVars: tracerLabels.map(ChartTheme.statusVar, ChartTheme),
-                        borderWidth: 2,
-                        hoverOffset: 4
-                    }]
-                },
-                options: { ...baseOptions, cutout: '65%', plugins: { legend: { position: 'bottom' } } }
-            }, 'Diagram sebaran status alumni: ' + tracerLabels.map((l, i) => `${l} ${tracerData[i]}`).join(', '));
-        }
+    const r = d.rekap_jurusan || [];
+    const sum = (k) => r.reduce((s, x) => s + num(x[k]), 0);
+    $('tbl-rekap').innerHTML = r.length ? r.map(x => `
+        <tr><td class="cell-name">${UI.esc(x.jurusan)}</td><td class="num">${fmt(x.siswa)}</td><td class="num">${fmt(x.alumni)}</td><td class="num">${fmt(x.prestasi)}</td></tr>`).join('') + `
+        <tr class="row-total"><td>Total</td><td class="num">${fmt(sum('siswa'))}</td><td class="num">${fmt(sum('alumni'))}</td><td class="num">${fmt(sum('prestasi'))}</td></tr>`
+        : '<tr><td colspan="4" class="text-muted">Belum ada data jurusan.</td></tr>';
+}
 
-        // 3. Render Top Kampus Alumni
-        const listKampusEl = document.getElementById('list-kampus');
-        if (d.top_kampus && d.top_kampus.length > 0) {
-            const maxKampus = Math.max(...d.top_kampus.map(k => k.total)) || 1;
-            listKampusEl.innerHTML = d.top_kampus.map((k, i) =>
-                rankItem(i, k.kampus, k.total, Math.round((k.total / maxKampus) * 100))
-            ).join('');
-        } else {
-            listKampusEl.innerHTML = '<div class="empty"><p class="empty-sub">Belum ada data studi lanjut.</p></div>';
-        }
+function renderFeed(d) {
+    const rows = d.prestasi_terbaru || [];
+    $('feed-terbaru').innerHTML = rows.length ? rows.map(p => `
+        <li>
+            <span class="feed-medal ${(TINGKAT[p.tingkat] || {}).cls || ''}"><svg class="icon" aria-hidden="true"><use href="#i-badge-check"/></svg></span>
+            <div class="feed-main">
+                <p class="feed-title">${UI.esc(p.peringkat)} ${UI.esc(p.nama_kegiatan)}</p>
+                <p class="feed-sub">${UI.esc(p.nama)} • ${UI.esc(p.kelas)} • ${UI.esc(p.tahun)}</p>
+            </div>
+            ${tingkatBadge(p.tingkat)}
+        </li>`).join('') : '<li class="text-muted">Belum ada prestasi tervalidasi untuk filter ini.</li>';
+}
 
-        // 4. Render Top Sektor Industri Alumni
-        const listIndustriEl = document.getElementById('list-industri');
-        if (d.top_industri && d.top_industri.length > 0) {
-            const maxIndustri = Math.max(...d.top_industri.map(i => i.total)) || 1;
-            listIndustriEl.innerHTML = d.top_industri.map((it, i) =>
-                rankItem(i, it.bidang_industri, it.total, Math.round((it.total / maxIndustri) * 100))
-            ).join('');
-        } else {
-            listIndustriEl.innerHTML = '<div class="empty"><p class="empty-sub">Belum ada data sektor industri.</p></div>';
-        }
+function renderKompetensi(d) {
+    const thn = d.kompetensi_per_tahun || [];
+    if (thn.length) ChartTheme.make('chartKompTahun', {
+        type: 'bar',
+        data: { labels: thn.map(r => r.tahun_pelajaran), datasets: [{ label: 'Kompetensi', data: thn.map(r => num(r.total)), paletteVars: thn.map(() => '--chart-1'), gradientVars: ['--chart-1', '--chart-2'], borderRadius: 12, maxBarThickness: 64, borderSkipped: false }] },
+        options: { ...baseOptions, scales: barScales, plugins: { legend: { display: false } } }
+    }, 'Kompetensi per tahun pelajaran: ' + thn.map(r => `${r.tahun_pelajaran} ${r.total}`).join(', '));
 
-        // 5. Chart Distribusi Pengguna
-        const usersData = [d.total_siswa, d.total_alumni, d.total_guru];
-        ChartTheme.make('chartUsers', {
+    const order = ['Dasar', 'Terampil', 'Mahir'], colorVar = { Dasar: '--chart-2', Terampil: '--chart-1', Mahir: '--chart-3' };
+    const lv = order.map(l => ({ label: l, value: num(((d.kompetensi_per_level || []).find(r => r.level === l) || {}).total), v: colorVar[l] }));
+    const total = lv.reduce((s, i) => s + i.value, 0);
+    if (total > 0) {
+        ChartTheme.make('chartKompLevel', {
             type: 'doughnut',
-            data: {
-                labels: ['Siswa', 'Alumni', 'Guru'],
-                datasets: [{
-                    data: usersData,
-                    paletteVars: ['--chart-1', '--chart-6', '--chart-7'],
-                    borderWidth: 2,
-                    hoverOffset: 4
-                }]
-            },
-            options: { ...baseOptions, cutout: '65%', plugins: { legend: { position: 'bottom' } } }
-        }, `Diagram distribusi pengguna: siswa ${usersData[0]}, alumni ${usersData[1]}, guru ${usersData[2]}`);
+            data: { labels: lv.map(i => i.label), datasets: [{ data: lv.map(i => i.value), paletteVars: lv.map(i => i.v), borderWidth: 0, spacing: 3, borderRadius: 7, hoverOffset: 6 }] },
+            plugins: [centerText],
+            options: { ...baseOptions, cutout: '72%', plugins: { legend: { display: false }, centerText: { text: fmt(total), label: 'kompetensi' } } }
+        }, 'Level kompetensi: ' + lv.map(i => `${i.label} ${i.value}`).join(', '));
+        $('legend-level').innerHTML = legendHtml(lv.map(i => ({ label: i.label, value: i.value, pct: pct(i.value, total), color: cssv(i.v) })));
+    }
+}
 
-        // 6. Chart Status Prestasi
-        ChartTheme.make('chartPrestasi', {
+function renderSummary(d) {
+    const get = (s) => num((d.prestasi_status.find(r => r.status === s) || {}).total);
+    const ap = get('Approved'), pe = get('Pending'), re = get('Rejected'), tot = ap + pe + re;
+    const f = filterText();
+    const topT = (d.prestasi_per_tingkat || []).slice().sort((a, b) => num(b.total) - num(a.total))[0];
+    const topJ = (d.rekap_jurusan || []).slice().sort((a, b) => num(b.prestasi) - num(a.prestasi))[0];
+    let text = tot === 0
+        ? `Belum ada prestasi${f ? ' untuk ' + f : ''}.`
+        : `Terdapat ${fmt(tot)} prestasi${f ? ' (' + f + ')' : ''}: ${fmt(ap)} disetujui (${pct(ap, tot)}%), ${fmt(pe)} menunggu validasi, dan ${fmt(re)} ditolak.`;
+    if (topT && num(topT.total) > 0) text += ` Tingkat terbanyak: ${topT.tingkat}.`;
+    if (topJ && num(topJ.prestasi) > 0 && !$('f-jurusan').value) text += ` Jurusan dengan prestasi terbanyak: ${topJ.jurusan}.`;
+    $('sum-text').textContent = text;
+    $('sum-chips').innerHTML = [
+        `<li><strong>${fmt(d.total_kompetensi || 0)}</strong> kompetensi tercatat</li>`,
+        `<li><strong>${pct(d.tracer_filled, d.total_alumni)}%</strong> alumni mengisi tracer</li>`,
+        `<li><strong>${fmt(pe)}</strong> menunggu validasi</li>`
+    ].join('');
+    $('filter-note').textContent = f ? 'Filter aktif: ' + f : 'Menampilkan semua data';
+}
+
+function renderLegacy(d) {
+    // Siswa per jurusan
+    if (d.siswa_per_jurusan && d.siswa_per_jurusan.length > 0) {
+        const labels = d.siswa_per_jurusan.map(i => i.jurusan), data = d.siswa_per_jurusan.map(i => i.total);
+        ChartTheme.make('chartJurusan', {
             type: 'bar',
-            data: {
-                labels: ['Pending', 'Approved'],
-                datasets: [{
-                    data: [d.prestasi_pending, d.prestasi_approved],
-                    paletteVars: ['--chart-3', '--chart-5'],
-                    borderRadius: 4,
-                    borderSkipped: false
-                }]
-            },
+            data: { labels, datasets: [{ label: 'Siswa Aktif', data, paletteVars: labels.map(() => '--chart-1'), gradientVars: ['--chart-1', '--chart-2'], borderRadius: 12, maxBarThickness: 64, borderSkipped: false }] },
             options: { ...baseOptions, scales: barScales, plugins: { legend: { display: false } } }
-        }, `Diagram status validasi prestasi: pending ${d.prestasi_pending}, approved ${d.prestasi_approved}`);
-    } catch(e) {
+        }, 'Diagram batang jumlah siswa per jurusan: ' + labels.map((l, i) => `${l} ${data[i]}`).join(', '));
+    }
+    // Status tracer
+    if (d.tracer_status && d.tracer_status.length > 0) {
+        const labels = d.tracer_status.map(i => i.status), data = d.tracer_status.map(i => i.total);
+        ChartTheme.make('chartTracer', {
+            type: 'doughnut',
+            data: { labels, datasets: [{ data, paletteVars: labels.map(ChartTheme.statusVar, ChartTheme), borderWidth: 0, spacing: 4, borderRadius: 8, hoverOffset: 8 }] },
+            plugins: [centerText],
+            options: { ...baseOptions, cutout: '72%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, boxHeight: 8, padding: 18 } }, centerText: { text: data.reduce((s, n) => s + num(n), 0), label: 'responden' } } }
+        }, 'Diagram sebaran status alumni: ' + labels.map((l, i) => `${l} ${data[i]}`).join(', '));
+    }
+    // Top kampus & industri
+    const kampus = $('list-kampus');
+    if (d.top_kampus && d.top_kampus.length > 0) {
+        const max = Math.max(...d.top_kampus.map(k => k.total)) || 1;
+        kampus.innerHTML = d.top_kampus.map((k, i) => rankItem(i, k.kampus, k.total, Math.round((k.total / max) * 100))).join('');
+    } else kampus.innerHTML = '<div class="empty"><p class="empty-sub">Belum ada data studi lanjut.</p></div>';
+    const industri = $('list-industri');
+    if (d.top_industri && d.top_industri.length > 0) {
+        const max = Math.max(...d.top_industri.map(i => i.total)) || 1;
+        industri.innerHTML = d.top_industri.map((it, i) => rankItem(i, it.bidang_industri, it.total, Math.round((it.total / max) * 100))).join('');
+    } else industri.innerHTML = '<div class="empty"><p class="empty-sub">Belum ada data sektor industri.</p></div>';
+}
+
+// ── Muat data ────────────────────────────────────────────────────────
+async function loadStats() {
+    $('dash-error').hidden = true;
+    try {
+        const q = currentQuery();
+        const res = await Api.get('/admin/stats' + (q ? '?' + q : ''));
+        if (!res) return;   // sesi habis (401): Api sudah mengarahkan ke halaman login
+        const d = res.data;
+        lastData = d;
+        fillFilters(d.filter_options);
+        renderKpis(d);
+        renderStatus(d);
+        renderTren(d);
+        renderTingkat(d);
+        renderTables(d);
+        renderFeed(d);
+        renderKompetensi(d);
+        renderSummary(d);
+        renderLegacy(d);
+    } catch (e) {
         console.error('Error loading dashboard stats:', e);
-        document.getElementById('dash-error').hidden = false;
+        $('dash-error').hidden = false;
     }
 }
 loadStats();

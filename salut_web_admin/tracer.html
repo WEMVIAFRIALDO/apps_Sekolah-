@@ -7,8 +7,9 @@
 <script src="js/theme-init.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/crystal.css">
 <script src="js/chart.umd.min.js"></script>
 <script src="js/charts.js"></script>
 </head>
@@ -20,7 +21,7 @@
       <img class="brand-mark" src="img/logo_salut.png" alt="">
       <div>
         <p class="brand-role" id="sidebar-role-label">Admin Panel</p>
-        <span class="brand-sub">v1.0 • SMK 1 Teladan</span>
+        <span class="brand-sub">v1.0 • SMK 1 Liwa</span>
       </div>
     </div>
     <nav class="nav-section" id="sidebar-nav" aria-label="Menu"></nav>
@@ -89,6 +90,7 @@
 <script>
 Auth.guard();
 Auth.buildNav('tracer');
+ChartTheme.crystal.applyDefaults();
 const currentUser = Auth.user();
 const isAdmin = currentUser && currentUser.role === 'admin';
 
@@ -128,15 +130,16 @@ function renderCharts(data) {
   var statusLabels = Object.keys(statusCount);
   ChartTheme.make('chart-status', {
     type: 'doughnut',
-    data: { labels: statusLabels, datasets: [{ data: Object.values(statusCount), paletteVars: statusLabels.map(ChartTheme.statusVar, ChartTheme), borderWidth: 2, hoverOffset: 4 }] },
-    options: { ...ChartTheme.baseOptions, plugins: { legend: { position: 'right' } }, cutout: '55%' }
+    data: { labels: statusLabels, datasets: [{ data: Object.values(statusCount), paletteVars: statusLabels.map(ChartTheme.statusVar, ChartTheme), borderWidth: 0, spacing: 4, borderRadius: 8, hoverOffset: 8 }] },
+    plugins: [ChartTheme.crystal.centerText],
+    options: { ...ChartTheme.baseOptions, cutout: '72%', plugins: { legend: { position: 'right', ...ChartTheme.crystal.legend }, centerText: { text: data.length, label: 'responden' } } }
   }, 'Diagram distribusi status alumni: ' + statusLabels.map(function(l) { return l + ' ' + statusCount[l]; }).join(', '));
 
   var angkatanLabels = Object.keys(angkatanCount);
   ChartTheme.make('chart-angkatan', {
     type: 'bar',
-    data: { labels: angkatanLabels, datasets: [{ label: 'Responden', data: Object.values(angkatanCount), paletteVars: angkatanLabels.map(function() { return '--chart-1'; }), borderRadius: 4, borderSkipped: false }] },
-    options: { ...ChartTheme.baseOptions, scales: ChartTheme.barScales, plugins: { legend: { display: false } } }
+    data: { labels: angkatanLabels, datasets: [{ label: 'Responden', data: Object.values(angkatanCount), paletteVars: angkatanLabels.map(function() { return '--chart-1'; }), gradientVars: ['--chart-1', '--chart-2'], borderRadius: 12, maxBarThickness: 64, borderSkipped: false }] },
+    options: { ...ChartTheme.baseOptions, scales: ChartTheme.crystal.barScales, plugins: { legend: { display: false } } }
   }, 'Diagram jumlah responden per angkatan: ' + angkatanLabels.map(function(l) { return l + ' ' + angkatanCount[l]; }).join(', '));
 }
 
@@ -175,9 +178,7 @@ async function exportTracerCsv() {
   try {
     toast('Menyiapkan file CSV Tracer Study...', 'info');
     var angkatan = document.getElementById('filter-angkatan').value;
-    var token    = localStorage.getItem('salut_token');
-    var url      = API_BASE + '/admin/tracer-studies/export-csv' + (angkatan ? '?angkatan=' + angkatan : '');
-    var res = await fetch(url, { headers: { 'Authorization': 'Bearer ' + token } });
+    var res = await Api.raw('/admin/tracer-studies/export-csv' + (angkatan ? '?angkatan=' + encodeURIComponent(angkatan) : ''));
     if (!res.ok) throw new Error('Gagal export — hanya Admin yang diizinkan.');
     var blob = await res.blob();
     var burl = window.URL.createObjectURL(blob);

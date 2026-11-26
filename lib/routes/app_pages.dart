@@ -1,7 +1,9 @@
 import 'package:get/get.dart';
 
 import '../pages/splash_page.dart';
+import '../pages/splash_page_v2.dart';
 import '../pages/login_page.dart';
+import '../pages/login_page_v2.dart';
 import '../pages/dashboard_page.dart';
 import '../pages/prestasi_page.dart';
 import '../pages/tracer_page.dart';
@@ -21,18 +23,22 @@ import 'app_routes.dart';
 /// Mendaftarkan seluruh halaman beserta binding controller-nya.
 /// Binding memastikan controller di-inject tepat saat halaman diakses,
 /// dan di-dispose otomatis saat halaman ditutup (memory-efficient).
+/// Saklar tampilan: true = splash & login baru (beranimasi),
+/// false = kembali ke tampilan lama. Cukup ubah satu nilai ini.
+const bool kUseNewAuthUi = true;
+
 abstract class AppPages {
   AppPages._();
 
   static final routes = <GetPage>[
     GetPage(
       name: AppRoutes.splash,
-      page: () => const SplashPage(),
+      page: () => kUseNewAuthUi ? const SplashPageV2() : const SplashPage(),
       transition: Transition.fadeIn,
     ),
     GetPage(
       name: AppRoutes.login,
-      page: () => const LoginPage(),
+      page: () => kUseNewAuthUi ? const LoginPageV2() : const LoginPage(),
       transition: Transition.fadeIn,
     ),
     GetPage(

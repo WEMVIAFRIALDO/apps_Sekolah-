@@ -1,0 +1,168 @@
+SUMBER FOTO SEMENTARA (ilustrasi prestasi) - Wikimedia Commons
+Ganti dengan foto prestasi asli SMK Negeri 1 Liwa bila sudah ada (nama file sama).
+Semua foto dipotong ke rasio 16:10 dan diperkecil; selain itu tidak diubah.
+
+prestasi-1-1.jpg <- File:VEX Robotics Competition Robot.jpg
+  Pembuat: Noah Wulf
+  Lisensi: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:VEX_Robotics_Competition_Robot.jpg
+
+prestasi-1-2.jpg <- File:VEX Robotics Competition Robot and Controller.jpg
+  Pembuat: Noah Wulf
+  Lisensi: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:VEX_Robotics_Competition_Robot_and_Controller.jpg
+
+prestasi-1-3.jpg <- File:FRC field 2025MITVC.jpg
+  Pembuat: Ismart733
+  Lisensi: CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Sumber : https://commons.wikimedia.org/wiki/File:FRC_field_2025MITVC.jpg
+
+prestasi-2-1.jpg <- File:Trophies at 2008 Michigan Wine & Spirits Competition.jpg
+  Pembuat: Steve & Christine
+  Lisensi: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+  Sumber : https://commons.wikimedia.org/wiki/File:Trophies_at_2008_Michigan_Wine_%26_Spirits_Competition.jpg
+
+prestasi-2-2.jpg <- File:Gold Medal, സ്വർണ്ണപതക്കം.JPG
+  Pembuat: കാക്കര
+  Lisensi: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+  Sumber : https://commons.wikimedia.org/wiki/File:Gold_Medal,_%E0%B4%B8%E0%B5%8D%E0%B4%B5%E0%B5%BC%E0%B4%A3%E0%B5%8D%E0%B4%A3%E0%B4%AA%E0%B4%A4%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B4%82.JPG
+
+prestasi-2-3.jpg <- File:First robotics competition.jpg
+  Pembuat: Gracielaaleon
+  Lisensi: CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Sumber : https://commons.wikimedia.org/wiki/File:First_robotics_competition.jpg
+
+prestasi-3-1.jpg <- File:FIRST Robotics Competition Preise.jpg
+  Pembuat: 6989 Kaiser
+  Lisensi: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:FIRST_Robotics_Competition_Preise.jpg
+
+prestasi-3-2.jpg <- File:EMACS gold medal 2023 Pescara.jpg
+  Pembuat: Emptywords
+  Lisensi: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:EMACS_gold_medal_2023_Pescara.jpg
+
+prestasi-3-3.jpg <- File:Trophies displayed on a table (AM 80531-1).jpg
+  Pembuat: Collins, Tudor Washington, 1898-1970, photographer
+  Lisensi: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:Trophies_displayed_on_a_table_(AM_80531-1).jpg
+
+ekskul-pramuka-1.jpg <- File:Types of Rope Knots - Modi'in Scouts - Jerusalem.jpg
+  Pembuat: Pinhas stern
+  Lisensi: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:Types_of_Rope_Knots_-_Modi%27in_Scouts_-_Jerusalem.jpg
+
+ekskul-pramuka-2.jpg <- File:Tent at scout camp near Kouty, Třebíč District.jpg
+  Pembuat: Frettie
+  Lisensi: CC BY 3.0 https://creativecommons.org/licenses/by/3.0
+  Sumber : https://commons.wikimedia.org/wiki/File:Tent_at_scout_camp_near_Kouty,_T%C5%99eb%C3%AD%C4%8D_District.jpg
+
+ekskul-pramuka-3.jpg <- File:Tents at scouting camp near Kouty, Třebíč District.jpg
+  Pembuat: Jiří Sedláček - Frettie
+  Lisensi: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+  Sumber : https://commons.wikimedia.org/wiki/File:Tents_at_scouting_camp_near_Kouty,_T%C5%99eb%C3%AD%C4%8D_District.jpg
+
+ekskul-paskibra-1.jpg <- File:Bendera Merah putih Indonesia di puncak cikuray.jpg
+  Pembuat: Arifedisant
+  Lisensi: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:Bendera_Merah_putih_Indonesia_di_puncak_cikuray.jpg
+
+ekskul-paskibra-2.jpg <- File:Indonesian flag raising ceremony Bengkulu.jpg
+  Pembuat: sbamueller
+  Lisensi: CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0
+  Sumber : https://commons.wikimedia.org/wiki/File:Indonesian_flag_raising_ceremony_Bengkulu.jpg
+
+ekskul-paskibra-3.jpg <- File:Bendera Indonesia Merah Putih.jpg
+  Pembuat: Muhamad Izzul Fiqih
+  Lisensi: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:Bendera_Indonesia_Merah_Putih.jpg
+
+ekskul-futsal-1.jpg <- File:Adidas Telstar 18 Futsal at the 2018 YOG Futsal draw.jpg
+  Pembuat: BugWarp
+  Lisensi: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+  Sumber : https://commons.wikimedia.org/wiki/File:Adidas_Telstar_18_Futsal_at_the_2018_YOG_Futsal_draw.jpg
+
+ekskul-futsal-2.jpg <- File:Futsal Tennis Court.jpg
+  Pembuat: ManoBV16
+  Lisensi: CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Sumber : https://commons.wikimedia.org/wiki/File:Futsal_Tennis_Court.jpg
+
+ekskul-futsal-3.jpg <- File:Aoba Sports park - soccer court.jpg
+  Pembuat: Yoh-Plus
+  Lisensi: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:Aoba_Sports_park_-_soccer_court.jpg
+
+jurusan-tkj-1.jpg <- File:19-inch rackmount Ethernet switches and patch panels.jpg
+  Pembuat: Dsimic
+  Lisensi: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg
+
+jurusan-tkj-2.jpg <- File:EFTA00002522 - Cluttered server rack filled with colorful cables and networking equipment.jpg
+  Pembuat: Federal Bureau of Investigation
+  Lisensi: Public domain 
+  Sumber : https://commons.wikimedia.org/wiki/File:EFTA00002522_-_Cluttered_server_rack_filled_with_colorful_cables_and_networking_equipment.jpg
+
+jurusan-tkj-3.jpg <- File:Crimptång för modulär kontakt RJ11 och RJ45 Crimping pliers.jpg
+  Pembuat: No machine-readable author provided. Magma assumed (based on copyright claims).
+  Lisensi: CC BY-SA 3.0 http://creativecommons.org/licenses/by-sa/3.0/
+  Sumber : https://commons.wikimedia.org/wiki/File:Crimpt%C3%A5ng_f%C3%B6r_modul%C3%A4r_kontakt_RJ11_och_RJ45_Crimping_pliers.jpg
+
+jurusan-rpl-1.jpg <- File:Code on computer monitor (Unsplash).jpg
+  Pembuat: Markus Spiske markusspiske
+  Lisensi: CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Sumber : https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg
+
+jurusan-rpl-2.jpg <- File:CSS code on a screen (Unsplash).jpg
+  Pembuat: Sai Kiran Anagani _imkiran
+  Lisensi: CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Sumber : https://commons.wikimedia.org/wiki/File:CSS_code_on_a_screen_(Unsplash).jpg
+
+jurusan-rpl-3.jpg <- File:Laptop Programmcode.jpg
+  Pembuat: Negative Space
+  Lisensi: CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Sumber : https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg
+
+jurusan-mm-1.jpg <- File:2016 Sony DSLR-A700.jpg
+  Pembuat: Jacek Halicki
+  Lisensi: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:2016_Sony_DSLR-A700.jpg
+
+jurusan-mm-2.jpg <- File:VSDC quick video styles.jpg
+  Pembuat: Fever Dream
+  Lisensi: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:VSDC_quick_video_styles.jpg
+
+jurusan-mm-3.jpg <- File:Hand drawing on a graphic tablet.jpg
+  Pembuat: Piknuz
+  Lisensi: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:Hand_drawing_on_a_graphic_tablet.jpg
+
+karya-1.jpg <- File:Arduino Farbmischer.jpg
+  Pembuat: ChristianSW
+  Lisensi: CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Sumber : https://commons.wikimedia.org/wiki/File:Arduino_Farbmischer.jpg
+
+karya-2.jpg <- File:Linux Day Ivrea 2021 - talk FabLab Arduino sensore qualità aria.jpg
+  Pembuat: Valerio Bozzolan
+  Lisensi: CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Sumber : https://commons.wikimedia.org/wiki/File:Linux_Day_Ivrea_2021_-_talk_FabLab_Arduino_sensore_qualit%C3%A0_aria.jpg
+
+karya-3.jpg <- File:Arduino Project.jpg
+  Pembuat: Jtth
+  Lisensi: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:Arduino_Project.jpg
+
+karya-4.jpg <- File:Soldering a 0805.jpg
+  Pembuat: Aisart
+  Lisensi: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+  Sumber : https://commons.wikimedia.org/wiki/File:Soldering_a_0805.jpg
+
+karya-5.jpg <- File:Multimeter probes on breadboard.jpg
+  Pembuat: Zeroping
+  Lisensi: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:Multimeter_probes_on_breadboard.jpg
+
+karya-6.jpg <- File:RUET Robot on display at NMST.jpg
+  Pembuat: Tausheef Hassan Auntu
+  Lisensi: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Sumber : https://commons.wikimedia.org/wiki/File:RUET_Robot_on_display_at_NMST.jpg
