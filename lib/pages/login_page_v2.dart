@@ -59,7 +59,6 @@ class _LoginPageV2State extends State<LoginPageV2>
   final List<Map<String, String>> _rolePresets = [
     {'title': 'Siswa Aktif', 'nisn': '', 'pass': ''},
     {'title': 'Alumni', 'nisn': '', 'pass': ''},
-    {'title': 'Manual', 'nisn': '', 'pass': ''},
   ];
 
   @override
