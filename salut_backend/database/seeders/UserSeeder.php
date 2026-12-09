@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
  * Seeder SALUT v3.0 — 200 pengguna dummy untuk statistik dashboard.
@@ -19,7 +20,8 @@ use Illuminate\Support\Facades\Storage;
  * Jangan jalankan pada database yang datanya ingin dipertahankan.
  *
  * Akun demo:
- *   Admin 0000000001 / admin123 · Guru 0000000002 / guru123
+ *   Admin 0000000001 / password dari SEED_ADMIN_PASSWORD di .env (kosong = acak, ditampilkan saat seeding)
+ *   Guru 0000000002 / guru123
  *   Siswa 0054321987 / siswa123 · Alumni 0067890123 / alumni123
  *
  * Insert memakai DB::table (bulk) supaya cepat.
@@ -132,8 +134,10 @@ class UserSeeder extends Seeder
     {
         mt_srand(2026); // data acak tapi selalu sama setiap seeding
         $this->now = now()->toDateTimeString();
+        // Password admin tidak ditulis di kode (repo publik): ambil dari .env atau buat acak.
+        $adminPassword = env('SEED_ADMIN_PASSWORD') ?: Str::password(16, symbols: false);
         $hash = [
-            'admin'  => Hash::make('admin123'),
+            'admin'  => Hash::make($adminPassword),
             'guru'   => Hash::make('guru123'),
             'siswa'  => Hash::make('siswa123'),
             'alumni' => Hash::make('alumni123'),
@@ -399,7 +403,7 @@ class UserSeeder extends Seeder
         $this->command->info('  SEEDER SALUT v3.0 SELESAI — total ' . DB::table('users')->count() . ' pengguna');
         $this->command->info("  Admin {$count('admin')} · Guru {$count('guru')} · Siswa {$count('siswa')} · Alumni {$count('alumni')}");
         $this->command->info('  Tracer terisi ' . count($tracer) . ' · Prestasi ' . count($prestasi) . ' · Kompetensi ' . count($skill));
-        $this->command->info('  Login: Admin 0000000001/admin123 · Guru 0000000002/guru123');
+        $this->command->info("  Login: Admin 0000000001/{$adminPassword} · Guru 0000000002/guru123");
         $this->command->info('         Siswa 0054321987/siswa123 · Alumni 0067890123/alumni123');
         $this->command->info('');
     }
