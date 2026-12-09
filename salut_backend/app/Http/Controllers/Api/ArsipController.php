@@ -49,11 +49,11 @@ class ArsipController extends Controller
             return response()->json(['message' => 'Akses ditolak.'], 403);
         }
 
-        if (!Storage::disk('local')->exists($graduationDoc->file_path)) {
+        if (!Storage::disk()->exists($graduationDoc->file_path)) {
             return response()->json(['message' => 'File tidak ditemukan di server.'], 404);
         }
 
-        return Storage::disk('local')->download(
+        return Storage::disk()->download(
             $graduationDoc->file_path,
             $graduationDoc->title . '.pdf'
         );
@@ -84,8 +84,7 @@ class ArsipController extends Controller
         // Simpan ke path hierarkis: angkatan_{year}/nisn_{nisn}/{doc_type}.pdf
         $path = $request->file('file')->storeAs(
             $folder,
-            $validated['doc_type'] . '.pdf',
-            'local'
+            $validated['doc_type'] . '.pdf'
         );
 
         $doc = GraduationDoc::updateOrCreate(
