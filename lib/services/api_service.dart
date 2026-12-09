@@ -11,9 +11,13 @@ import 'auth_service.dart';
 /// - HP Android asli    : jalankan `php artisan serve --host=0.0.0.0` lalu
 ///   `flutter run --dart-define=API_BASE_URL=http://<IP-laptop>:8000/api`
 const String _kBaseUrlOverride = String.fromEnvironment('API_BASE_URL');
+/// - APK release        : otomatis memakai server online (Render).
+const String _kProductionUrl = 'https://salut-api-ua1r.onrender.com/api';
 final String kBaseUrl = _kBaseUrlOverride.isNotEmpty
     ? _kBaseUrlOverride
-    : (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+    : kReleaseMode
+        ? _kProductionUrl
+        : (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
         ? 'http://10.0.2.2:8000/api'
         : 'http://localhost:8000/api';
 
@@ -21,7 +25,7 @@ final String kBaseUrl = _kBaseUrlOverride.isNotEmpty
 /// Fitur:
 ///  - Otomatis menyisipkan Bearer Token JWT di setiap request (Interceptor).
 ///  - Menangani error 401 (token expired) → redirect ke Login.
-///  - Timeout 30 detik untuk connect & receive.
+///  - Timeout 60 detik (server gratis bisa butuh waktu bangun).
 class ApiService {
   static final ApiService _instance = ApiService._internal();
   factory ApiService() => _instance;
@@ -33,8 +37,8 @@ class ApiService {
     _dio = Dio(
       BaseOptions(
         baseUrl: kBaseUrl,
-        connectTimeout: const Duration(seconds: 30),
-        receiveTimeout: const Duration(seconds: 30),
+        connectTimeout: const Duration(seconds: 60),
+        receiveTimeout: const Duration(seconds: 60),
         headers: {
           'Accept': 'application/json',
           'Content-Type': 'application/json',
