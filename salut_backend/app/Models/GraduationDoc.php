@@ -16,6 +16,6 @@ class GraduationDoc extends Model
 
     /** Cek apakah file masih ada di storage */
     public function fileExists(): bool {
-        return Storage::disk('local')->exists($this->file_path);
+        return Storage::disk()->exists($this->file_path);
     }
 }

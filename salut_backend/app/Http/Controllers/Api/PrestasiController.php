@@ -49,7 +49,7 @@ class PrestasiController extends Controller
 
         // Simpan ke private storage: angkatan_{tahun}/nisn_{nisn}/sertifikat/{nama_acak}.{ext}
         // Nama file dari klien tidak dipakai agar tidak memengaruhi path.
-        $path = $request->file('sertifikat')->store("{$folder}/sertifikat", 'local');
+        $path = $request->file('sertifikat')->store("{$folder}/sertifikat");
 
         $achievement = Achievement::create([
             'user_id'         => $user->id,
@@ -81,11 +81,11 @@ class PrestasiController extends Controller
         }
 
         $path = $achievement->sertifikat_path;
-        if (!$path || !Storage::disk('local')->exists($path)) {
+        if (!$path || !Storage::disk()->exists($path)) {
             return response()->json(['message' => 'File tidak ditemukan.'], 404);
         }
 
-        return Storage::disk('local')->download(
+        return Storage::disk()->download(
             $path,
             "sertifikat_{$achievement->id}." . pathinfo($path, PATHINFO_EXTENSION)
         );
