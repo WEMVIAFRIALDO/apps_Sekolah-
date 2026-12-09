@@ -233,7 +233,7 @@ body {
     --idx: 0;
     position: relative;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     margin-top: 24px;
     padding: 4px;
     background: var(--field);
@@ -242,7 +242,7 @@ body {
 .seg-thumb {
     position: absolute;
     top: 4px; bottom: 4px; left: 4px;
-    width: calc((100% - 8px) / 3);
+    width: calc((100% - 8px) / 2);
     background: var(--ink);
     border-radius: 12px;
     box-shadow: 0 6px 16px rgba(139, 92, 246, .35);
@@ -490,7 +490,6 @@ body {
                 <span class="seg-thumb"></span>
                 <button type="button" class="seg-btn is-active" id="seg-0" onclick="switchRole(0)">Administrator</button>
                 <button type="button" class="seg-btn" id="seg-1" onclick="switchRole(1)">Guru</button>
-                <button type="button" class="seg-btn" id="seg-2" onclick="switchRole(2)">Manual</button>
             </div>
 
             <div id="alert" class="alert-box" role="alert"></div>
@@ -561,14 +560,13 @@ const boxPass   = document.getElementById('box-pass');
 let currentRoleIndex = 0;
 const rolesConfig = [
     { name: 'Administrator', desc: 'Akses Penuh Administrator' },
-    { name: 'Dewan Guru', desc: 'Akses Verifikasi Nilai & Prestasi' },
-    { name: 'Kustom / Input Manual', desc: 'Masukkan Kredensial Pribadi' }
+    { name: 'Dewan Guru', desc: 'Akses Verifikasi Nilai & Prestasi' }
 ];
 
 function switchRole(index) {
     currentRoleIndex = index;
     segEl.style.setProperty('--idx', index);
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < rolesConfig.length; i++) {
         document.getElementById(`seg-${i}`).classList.toggle('is-active', i === index);
     }
     const conf = rolesConfig[index];
