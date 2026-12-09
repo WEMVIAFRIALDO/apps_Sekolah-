@@ -263,7 +263,7 @@ class UserSeeder extends Seeder
         foreach ($alumni as [$id, $jurusan, $angkatan, $status, $nisn]) {
             foreach (['ijazah' => 'Ijazah Digital', 'skl' => 'Surat Keterangan Lulus', 'skhun' => 'SKHUN'] as $type => $title) {
                 $path = "angkatan_$angkatan/nisn_$nisn/$type.pdf";
-                Storage::disk('local')->put($path, "%PDF-1.4\n% Dokumen contoh SALUT\n%%EOF\n");
+                Storage::disk()->put($path, "%PDF-1.4\n% Dokumen contoh SALUT\n%%EOF\n");
                 $docs[] = $this->stamp([
                     'user_id' => $id, 'doc_type' => $type, 'title' => $title,
                     'file_path' => $path,
