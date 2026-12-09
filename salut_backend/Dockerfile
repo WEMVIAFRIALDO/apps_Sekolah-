@@ -1,8 +1,9 @@
 # Image produksi SALUT API untuk Render (atau host Docker lain).
 FROM php:8.3-apache
 
-RUN apt-get update && apt-get install -y --no-install-recommends unzip libzip-dev \
-    && docker-php-ext-install pdo_mysql zip opcache \
+RUN apt-get update && apt-get install -y --no-install-recommends unzip libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install pdo_mysql zip gd opcache \
     && a2enmod rewrite headers \
     && sed -i 's#/var/www/html#/var/www/html/public#g' /etc/apache2/sites-available/000-default.conf \
     && sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \
