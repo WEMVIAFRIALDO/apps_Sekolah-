@@ -139,7 +139,7 @@ class DokumenRahasiaTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         foreach ([
-            ['0000000001', 'admin123', 'admin'],
+            ['0000000001', env('SEED_ADMIN_PASSWORD'), 'admin'],
             ['0000000002', 'guru123', 'guru'],
             ['0054321987', 'siswa123', 'siswa'],
             ['0067890123', 'alumni123', 'alumni'],
