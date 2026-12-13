@@ -13,11 +13,10 @@ class DashboardController extends GetxController {
   // Nilai yang didukung: 'Siswa' atau 'Alumni'
   var currentRole = 'Siswa'.obs;
 
-  // Data profil dummy pengguna
-  var userName = 'Budi Santoso'.obs;
-  var userNisn = '0054321987'.obs;
+  // Diisi dari data akun yang login (tidak ada nilai contoh, supaya tidak sempat tampil nama orang lain)
+  var userName = ''.obs;
+  var userNisn = ''.obs;
   var userSchool = 'SMK Negeri 1 Liwa'.obs;
-  var graduationYear = '2024'.obs;
 
   // Tab yang aktif jika menggunakan bottom navigation
   var selectedNavIndex = 0.obs;

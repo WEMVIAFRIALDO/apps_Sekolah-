@@ -27,6 +27,9 @@ class TracerController extends GetxController {
 
   /// Status aktivitas alumni pasca-lulus (Dynamic Form)
   var selectedStatus = ''.obs;
+
+  /// Jawaban terakhir di server, untuk dipulihkan bila alumni kembali ke status semula
+  TracerStudyModel? _tersimpan;
   final statusOptions = [
     'Bekerja',
     'Kuliah / Melanjutkan Studi',
@@ -36,6 +39,10 @@ class TracerController extends GetxController {
   ];
 
   var isLoading = false.obs;
+
+  /// Sudah pernah mengisi → halaman menampilkan penanda, simpan berarti memperbarui
+  var hasFilled = false.obs;
+  var terakhirDiisi = ''.obs;
 
   final _api = ApiService();
 
@@ -55,11 +62,15 @@ class TracerController extends GetxController {
       final res = await _api.get('/tracer-study');
       if (res.data['has_filled'] != true || res.data['data'] == null) return;
 
-      final data = TracerStudyModel.fromJson(Map<String, dynamic>.from(res.data['data']));
+      final raw = Map<String, dynamic>.from(res.data['data']);
+      final data = TracerStudyModel.fromJson(raw);
+      hasFilled.value = true;
+      terakhirDiisi.value = formatTanggal(raw['updated_at']?.toString());
       // Data lama bisa berisi "Kuliah" saja → samakan dengan label opsi
       final status = data.status.startsWith('Kuliah') ? 'Kuliah / Melanjutkan Studi' : data.status;
       if (statusOptions.contains(status)) selectedStatus.value = status;
 
+      _tersimpan = data;
       namaInstansiController.text = data.namaInstansi;
       kotaController.text         = data.kota;
       tahunMasukController.text   = data.tahunMasuk;
@@ -72,8 +83,30 @@ class TracerController extends GetxController {
   }
 
   // ─── Aksi ──────────────────────────────────────────────────────────────────
+  /// Ganti status: kolom khusus status dikosongkan agar nama perusahaan tidak
+  /// terbawa menjadi nama kampus; kembali ke status tersimpan → jawaban lama dipulihkan.
+  void pilihStatus(String status) {
+    if (status == selectedStatus.value) return;
+    selectedStatus.value = status;
+    final t = _tersimpan;
+    final kembali = t != null && (t.status.startsWith('Kuliah') ? 'Kuliah / Melanjutkan Studi' : t.status) == status;
+    namaInstansiController.text = kembali ? t.namaInstansi : '';
+    jabatanController.text      = kembali ? t.jabatan : '';
+    prodiController.text        = kembali ? t.prodi : '';
+    tahunMasukController.text   = kembali ? t.tahunMasuk : '';
+  }
+
   Future<void> submitTracerStudy() async {
-    if (!formKey.currentState!.validate()) return;
+    if (!formKey.currentState!.validate()) {
+      Get.snackbar(
+        'Belum lengkap',
+        'Lengkapi kolom yang ditandai merah, lalu simpan lagi.',
+        backgroundColor: Colors.orange.shade800,
+        colorText: Colors.white,
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
     if (selectedStatus.value.isEmpty) {
       Get.snackbar(
         'Perhatian',
@@ -101,18 +134,27 @@ class TracerController extends GetxController {
 
       // POST /api/tracer-study (JWT Bearer Token otomatis via interceptor)
       await _api.post('/tracer-study', data: payload.toJson());
+      _tersimpan = payload;
 
-      Get.snackbar(
-        '✅ Tracer Study Tersimpan!',
-        'Data aktivitas pasca-lulus Anda berhasil disimpan.\nTerima kasih telah membantu almamater!',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.indigo.shade900,
-        colorText: Colors.white,
-        margin: const EdgeInsets.all(16),
-        borderRadius: 12,
-        duration: const Duration(seconds: 4),
+      // Dialog (bukan snackbar): Get.back() setelah snackbar hanya menutup snackbar-nya,
+      // sehingga dulu pesan langsung hilang dan halaman terlihat diam.
+      final sudahPernah = hasFilled.value;
+      hasFilled.value = true;
+      terakhirDiisi.value = formatTanggal(DateTime.now().toIso8601String());
+      isLoading.value = false;
+      await Get.dialog(
+        AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          icon: const Icon(Icons.check_circle_rounded, color: Colors.green, size: 48),
+          title: Text(sudahPernah ? 'Tracer study diperbarui' : 'Tracer study tersimpan'),
+          content: Text(sudahPernah
+              ? 'Anda sudah pernah mengisi tracer study. Isian lama sudah diganti dengan data terbaru.'
+              : 'Terima kasih! Data aktivitas setelah lulus Anda sudah tersimpan dan membantu sekolah memantau lulusannya.'),
+          actions: [TextButton(onPressed: () => Get.back(), child: const Text('OK'))],
+        ),
+        barrierDismissible: false,
       );
-      Get.back();
+      Get.back(); // tutup halaman tracer, kembali ke dashboard
     } on DioException catch (e) {
       Get.snackbar(
         'Gagal Menyimpan',
@@ -125,6 +167,14 @@ class TracerController extends GetxController {
     } finally {
       isLoading.value = false;
     }
+  }
+
+  /// "2026-11-27T10:00:00Z" -> "27 November 2026"
+  static String formatTanggal(String? iso) {
+    final t = iso == null ? null : DateTime.tryParse(iso)?.toLocal();
+    if (t == null) return '';
+    const bulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    return '${t.day} ${bulan[t.month - 1]} ${t.year}';
   }
 
   @override

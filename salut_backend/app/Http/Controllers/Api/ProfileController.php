@@ -26,6 +26,7 @@ class ProfileController extends Controller
                 'class'           => $user->class_name,
                 'angkatan'        => $user->angkatan,
                 'graduation_date' => $user->graduation_date?->format('Y-m-d'),
+                'joined_at'       => $user->created_at?->toIso8601String(),
             ],
         ]);
     }
