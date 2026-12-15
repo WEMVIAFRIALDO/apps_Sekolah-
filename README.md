@@ -29,36 +29,16 @@
 
 ---
 
-## 📄 Berkas Dokumen Laporan Resmi Proyek
-
-Seluruh naskah laporan akademik, dokumentasi instalasi, pengujian API, dan integrasi mobile tersimpan dalam format dokumen **Microsoft Word (`.docx`)** dan **Web Preview (`.html`)**:
-
-| Nama Dokumen Laporan                               | Format  | Deskripsi Isi Dokumen                                                                                                                                                                                          |                           Tautan Langsung                            |
-| :------------------------------------------------- | :-----: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------: |
-| **Laporan Lengkap Master (Bab 1 - 6 + Instalasi)** | `.docx` | Dokumen akademik komprehensif 35-40 halaman, mencakup Laporan 1 & 2 (Instalasi), Laporan 3 (Backend API), Laporan 4 (Frontend Mobile), Laporan 5 (SKPI & Portofolio), dan Laporan 6 (Automasi & Tracer Study). | [📂 Buka Dokumen](./Laporan_Lengkap_Sistem_SALUT_dan_Instalasi_Terbaru.docx) |
-| **Pratinjau Laporan Web Interaktif**               | `.html` | Versi web yang dapat langsung dibuka dan dibaca di Google Chrome / browser tanpa perlu Microsoft Word.                                                                                                         |         [🌐 Buka di Browser](./Laporan_Lengkap_3_4_5_6.html)         |
-
----
-
 ## 📑 Daftar Isi
 
-1. [Berkas Dokumen Laporan Resmi Proyek](#-berkas-dokumen-laporan-resmi-proyek)
-2. [Latar Belakang & Gambaran Umum Proyek](#-1-latar-belakang--gambaran-umum-proyek)
-3. [Arsitektur Ekosistem Sistem](#-2-arsitektur-ekosistem-sistem)
-4. [Matriks Peran & Hak Akses Pengguna](#-3-matriks-peran--hak-akses-pengguna)
-5. [Fitur Unggulan & Galeri Screenshot Implementasi](#-4-fitur-unggulan--galeri-screenshot-implementasi)
-   - [A. Backend RESTful API & Basis Data (Laporan 3)](#a-backend-restful-api--basis-data-laporan-3)
-   - [B. Frontend Mobile & Dynamic Role Logic (Laporan 4)](#b-frontend-mobile--dynamic-role-logic-laporan-4)
-   - [C. Portofolio SKPI & Pengarsipan Dokumen Digital (Laporan 5)](#c-portofolio-skpi--pengarsipan-dokumen-digital-laporan-5)
-   - [D. Otomatisasi Kelulusan, Push Notification FCM & Tracer Study (Laporan 6)](#d-otomatisasi-kelulusan-push-notification-fcm--tracer-study-laporan-6)
-   - [E. Dashboard Web Admin & Analitik Kejuruan SMK](#e-dashboard-web-admin--analitik-kejuruan-smk)
-6. [Struktur Direktori Repositori](#-5-struktur-direktori-repositori)
-7. [Panduan Instalasi & Menjalankan Sistem](#-6-panduan-instalasi--menjalankan-sistem)
-8. [Akun Pengujian](#-7-akun-pengujian)
-9. [Dokumentasi Ringkas Endpoint REST API](#-8-dokumentasi-ringkas-endpoint-rest-api)
-10. [Setup Push Notification (FCM)](#-9-setup-push-notification-fcm)
-11. [Panduan Produksi](#-10-panduan-produksi)
-12. [Milestone & Riwayat Pembaruan](#-11-milestone--riwayat-pembaruan)
+1. [Latar Belakang & Gambaran Umum Proyek](#-1-latar-belakang--gambaran-umum-proyek)
+2. [Arsitektur Ekosistem Sistem](#-2-arsitektur-ekosistem-sistem)
+3. [Matriks Peran & Hak Akses Pengguna](#-3-matriks-peran--hak-akses-pengguna)
+4. [Fitur Unggulan](#-4-fitur-unggulan)
+5. [Struktur Direktori Repositori](#-5-struktur-direktori-repositori)
+6. [Akun Pengujian](#-6-akun-pengujian)
+7. [Dokumentasi Ringkas Endpoint REST API](#-7-dokumentasi-ringkas-endpoint-rest-api)
+8. [Milestone & Riwayat Pembaruan](#-8-milestone--riwayat-pembaruan)
 
 ---
 
@@ -130,111 +110,20 @@ Aplikasi Android menolak login akun guru/admin, dan setiap endpoint memeriksa pe
 
 ---
 
-## 📸 4. Fitur Unggulan & Galeri Screenshot Implementasi
+## ✨ 4. Fitur Unggulan
 
-Dokumentasi ini diselaraskan secara detail dengan seluruh rangkaian pengujian dan laporan kemajuan sistem (Laporan 1 s.d. 6):
-
-### A. Backend RESTful API & Basis Data (Laporan 3)
-
-Backend SALUT dibangun di atas **Laravel 12** dengan arsitektur REST API murni, menggunakan protokol autentikasi aman berbasis JWT (_JSON Web Tokens_).
-
-|                                Parameter Konfigurasi `.env`                                |                                       Migrasi & Model Eloquent                                        |
-| :----------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------: |
-| <img src="./laporan_screenshots/laporan3_01_env.png" width="400" alt="Konfigurasi .env" /> | <img src="./laporan_screenshots/laporan3_02_migration_model.png" width="400" alt="Model & Migrasi" /> |
-|             _Konfigurasi database MySQL, JWT Secret Key, dan port server API._             |                  _Relasi data relasional antar entitas user, siswa, dan kelulusan._                   |
-
-|                               Struktur Relasional phpMyAdmin                                |                           Routing Endpoint API (`routes/api.php`)                            |
-| :-----------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------: |
-| <img src="./laporan_screenshots/laporan3_03_phpmyadmin.png" width="400" alt="phpMyAdmin" /> | <img src="./laporan_screenshots/laporan3_04_routes_api.png" width="400" alt="Routing API" /> |
-|              _Visualisasi tabel users, graduation_schedules, dan token auth._               |           _Definisi rute public, auth, serta route group berproteksi middleware._            |
-
-|                           Hasil Pengujian Endpoint API Login (200 OK)                           |                                    Manajemen Versi Git & GitHub                                     |
-| :---------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------: |
-| <img src="./laporan_screenshots/laporan3_05_api_testing.png" width="400" alt="Pengujian API" /> | <img src="./laporan_screenshots/laporan3_07_github_backend.png" width="400" alt="GitHub Backend" /> |
-|                  _Respons JSON valid dengan JWT Bearer Token dan detail user._                  |                    _Repositori kode backend terkelola rapi pada remote GitHub._                     |
-
----
-
-### B. Frontend Mobile & Dynamic Role Logic (Laporan 4)
-
-Antarmuka mobile dikembangkan menggunakan **Flutter 3.x** dengan tema **Crystal Neon** (diperbarui 16 November 2026): latar foto kampus siang hari berisi kristal SALUT, kartu login putih yang melayang, splash dengan garis pindai hologram, dan ledakan kilau saat login berhasil, seluruhnya memakai animasi bawaan Flutter tanpa package tambahan. Tampilan splash dan login lama tetap tersedia lewat saklar `kUseNewAuthUi` di `lib/routes/app_pages.dart`. Aplikasi menerapkan _Role-Based Access Control_ (RBAC) dinamis saat sesi login terbentuk.
-
-|                                        Kode Halaman Login Mobile                                         |                               Integrasi Dio HTTP Client & JWT Interceptor                               |
-| :------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: |
-| <img src="./laporan_screenshots/laporan4_01_login_page_code.png" width="400" alt="Kode Login Flutter" /> | <img src="./laporan_screenshots/laporan4_02_api_service_code.png" width="400" alt="Dio HTTP Service" /> |
-|                      _Penerapan form validasi reactive dan transisi visual modern._                      |             _Injeksi otomatis header `Authorization: Bearer <token>` pada setiap request._              |
-
-|                                      Antarmuka Login Mobile Terenkripsi                                      |                                  Logika Pembeda Role Siswa vs Alumni                                  |
-| :----------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------: |
-| <img src="./laporan_screenshots/laporan4_03_login_mobile_app.png" width="400" alt="Tampilan Login Mobile" /> | <img src="./laporan_screenshots/laporan4_06_role_logic_code.png" width="400" alt="Role Logic Code" /> |
-|                        _Tampilan logo transparan dengan input NISN/Email dan sandi._                         |                _Kondisional rendering menu berdasarkan nilai kolom `role` pada token._                |
-
-|                                       Dashboard Siswa Aktif (Kelas X-XII)                                       |                                     Dashboard Alumni (Kelulusan Terbit)                                     |
-| :-------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------: |
-| <img src="./laporan_screenshots/laporan4_04_dashboard_siswa_app.png" width="400" alt="Dashboard Siswa Aktif" /> | <img src="./laporan_screenshots/laporan4_05_dashboard_alumni_app.png" width="400" alt="Dashboard Alumni" /> |
-|                        _Fokus pada pengajuan SKPI, jadwal ujian, dan status kelulusan._                         |                  _Fokus pada pengambilan arsip ijazah digital dan kuesioner tracer study._                  |
-
----
-
-### C. Portofolio SKPI & Pengarsipan Dokumen Digital (Laporan 5)
-
-Mengakomodasi kebutuhan verifikasi kompetensi kejuruan siswa SMK sesuai standar BNSP dan Kemendikbudristek:
-
-|                               Migrasi Tabel SKPI (`student_skills`)                               |                                     Validasi Controller Portofolio                                      |
-| :-----------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: |
-| <img src="./laporan_screenshots/laporan5_01_migration_skpi.png" width="400" alt="Migrasi SKPI" /> | <img src="./laporan_screenshots/laporan5_03_skill_controller.png" width="400" alt="Skill Controller" /> |
-|     _Struktur field: nama keahlian, nomor sertifikat, instrumen penerbit, dan bukti berkas._      |        _Metode CRUD portofolio beserta validasi status `pending`, `approved`, atau `rejected`._         |
-
-|                                    Pengujian API Portofolio & SKPI                                     |                                     Tampilan Mobile Manajemen SKPI Siswa                                     |
-| :----------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------: |
-| <img src="./laporan_screenshots/laporan5_04_api_skills_test.png" width="400" alt="Testing API SKPI" /> | <img src="./laporan_screenshots/laporan5_06_skills_mobile_app.png" width="400" alt="Aplikasi Mobile SKPI" /> |
-|                 _Verifikasi respons endpoint pengajuan dan filtering data portofolio._                 |                  _Antarmuka siswa untuk mengunggah sertifikat uji kejuruan secara mandiri._                  |
-
-|                                  Pengarsipan Digital Ijazah & SKL                                   |                                    Sinkronisasi Repositori Git                                    |
-| :-------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------: |
-| <img src="./laporan_screenshots/laporan5_07_arsip_mobile_app.png" width="400" alt="Arsip Mobile" /> | <img src="./laporan_screenshots/laporan5_08_git_push.png" width="400" alt="Git Push Laporan 5" /> |
-|         _Pusat pengunduhan berkas legalisir digital (Ijazah, SKHUN, dan Transkrip Nilai)._          |                 _Pencatatan riwayat commit dan push fitur pengarsipan ke GitHub._                 |
-
----
-
-### D. Otomatisasi Kelulusan, Push Notification FCM & Tracer Study (Laporan 6)
-
-Fitur automasi enterprise untuk meniadakan proses manual administrasi tahunan:
-
-> **Status FCM:** kode penerima di Flutter dan pengirim di backend sudah ada, tetapi belum aktif karena butuh kredensial Firebase. Lihat [Setup Push Notification](#-9-setup-push-notification-fcm).
-
-|                                     Implementasi FCM Service Client                                     |                                      Tampilan Notifikasi Broadcast Kelulusan                                       |
-| :-----------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------: |
-| <img src="./laporan_screenshots/laporan6_01_fcm_service_code.png" width="400" alt="Kode FCM Service" /> | <img src="./laporan_screenshots/laporan6_02_fcm_notification_app.png" width="400" alt="Tampilan Notifikasi FCM" /> |
-|               _Penanganan token registrasi FCM di Android Keystore dan message listener._               |                   _Push notifikasi resmi pengumuman kelulusan langsung ke bilah notifikasi HP._                    |
-
-|                              Engine Otomatisasi Kelulusan (Artisan Command)                               |                                           Eksekusi Penjadwalan di Terminal                                           |
-| :-------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------: |
-| <img src="./laporan_screenshots/laporan6_03_cron_promote_code.png" width="400" alt="Kode Cron Promote" /> | <img src="./laporan_screenshots/laporan6_04_cron_execution_terminal.png" width="400" alt="Eksekusi Terminal Cron" /> |
-|    _Logika otomatis pengubahan status siswa kelas XII menjadi alumni tepat saat waktu kelulusan tiba._    |                    _Hasil log eksekusi `php artisan salut:promote-alumni` sukses tanpa error._                    |
-
-|                                  Manajemen Keamanan & Ganti Sandi Mandiri                                   |                                    Antarmuka Kuesioner Tracer Study Alumni                                    |
-| :---------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------: |
-| <img src="./laporan_screenshots/laporan6_06_change_password_app.png" width="400" alt="Ubah Sandi Mobile" /> | <img src="./laporan_screenshots/laporan6_07_tracer_study_app.png" width="400" alt="Kuesioner Tracer Study" /> |
-|                 _Fitur pengubahan kata sandi mandiri berenkripsi Bcrypt langsung dari HP._                  |           _Form pelacakan alumni: Bekerja (DUDI), Kuliah (PTN/PTS), Wirausaha, atau Mencari Kerja._           |
-
----
-
-### E. Dashboard Web Admin & Analitik Kejuruan SMK
-
-Dashboard berbasis Web responsif yang dirancang untuk pihak manajemen sekolah dengan analitik grafik **Chart.js** (berjalan 100% _offline-ready_ tanpa dependensi CDN):
-
-<div align="center">
-  <img src="./laporan_screenshots/laporan6_08_webadmin_smk_analytics.png" width="850" alt="Dashboard Web Admin Analitik SMK" />
-  <p><i>Dashboard Analitik Kejuruan SMK: Visualisasi Siswa per Jurusan (TKJ, RPL, Multimedia), Distribusi Tracer Study Alumni, Top Kampus Favorit, dan Top Industri Mitra.</i></p>
-</div>
+- **Backend REST API (Laravel 12):** autentikasi JWT, middleware peran, dan endpoint terproteksi untuk seluruh data.
+- **Aplikasi Mobile (Flutter):** tema Crystal Neon, tampilan dan menu berubah otomatis sesuai peran (Siswa Aktif atau Alumni) setelah login.
+- **Portofolio SKPI:** siswa mengunggah sertifikat kompetensi, guru memvalidasi (`pending`, `approved`, `rejected`).
+- **Arsip Digital:** ijazah, SKL, dan dokumen kelulusan disimpan privat per angkatan dan NISN, hanya bisa diunduh pemiliknya.
+- **Otomatisasi Kelulusan:** perintah terjadwal `salut:promote-alumni` mengubah siswa menjadi alumni saat jadwal pengumuman tiba, disertai notifikasi.
+- **Tracer Study:** kuesioner dinamis untuk alumni (Bekerja, Kuliah, Wirausaha, Mencari Kerja).
+- **Web Admin:** dashboard analitik Chart.js, manajemen akun, arsip, prestasi, rapor, dan ekspor data alumni.
 
 **Keadaan terkini (27 November 2026).**
 
 - **Beranda publik** (`salut_web_admin/index.html`): profil SMK Negeri 1 Liwa dengan hero dua lapis (foto sekolah + ilustrasi siswa), visi-misi dan prestasi dari situs resmi sekolah, jurusan, karya siswa, ekstrakurikuler, serta kontak dan peta. Tombol **Masuk** membuka `login.html`.
 - **Panel admin/guru**: login dan 8 halaman bertema **Crystal Soft** (gelap bawaan, tema terang lewat tombol di pojok kanan atas). Rincian desain ada di [`salut_web_admin/DESIGN.md`](./salut_web_admin/DESIGN.md).
-
-_Tangkapan layar di bagian ini masih dari tampilan lama._
 
 ---
 
@@ -285,8 +174,6 @@ apps_sekolah/
 │   └── DESIGN.md                   # Keputusan desain dan hasil uji
 │
 ├── test/widget_test.dart           # Tes widget Flutter (splash lalu login)
-├── laporan_screenshots/            # Tangkapan layar untuk laporan & README
-├── Laporan_Lengkap_Sistem_SALUT_dan_Instalasi_Terbaru.docx  # Master dokumen laporan komprehensif
 ├── start_salut.bat                 # Menjalankan backend & penjadwal, lalu membuka beranda
 ├── DATA_LOGIN_SALUT.example.txt    # Contoh data login, password disamarkan
 ├── _privat/                        # Data login asli, lokal saja, tidak masuk git
@@ -295,105 +182,7 @@ apps_sekolah/
 
 ---
 
-## 🚀 6. Panduan Instalasi & Menjalankan Sistem
-
-### Kebutuhan Perangkat Lunak (_Prerequisites_)
-
-- **PHP** &ge; 8.2 & **Composer** &ge; 2.6
-- **MySQL / MariaDB** (via XAMPP atau standalone)
-- **Node.js** &ge; 18.x (opsional untuk tools frontend)
-- **Flutter SDK** &ge; 3.24.x & **Android Studio / VS Code**
-- **Web Browser Modern** (Google Chrome / Microsoft Edge)
-
----
-
-### Langkah 1: Setup Basis Data & Backend Laravel
-
-1. Aktifkan **MySQL** dari XAMPP Control Panel, lalu buat database `salut_db` lewat phpMyAdmin.
-2. Siapkan backend:
-   ```bash
-   cd salut_backend
-   composer install
-   cp .env.example .env
-   php artisan key:generate
-   php artisan jwt:secret
-   php artisan storage:link
-   ```
-3. Buat tabel. Tambahkan `--seed` **hanya pada database baru** untuk mengisi akun dan data contoh:
-   ```bash
-   php artisan migrate --seed
-   ```
-
-> ⚠️ **`UserSeeder` mengosongkan tabel `users` dan tabel terkait.** Jangan jalankan `db:seed`, `migrate --seed`, atau `migrate:fresh` pada database yang datanya ingin dipertahankan.
-
----
-
-### Langkah 2: Menjalankan Backend dan Web Admin
-
-Di Windows dengan XAMPP, jalankan `start_salut.bat` dari root proyek. Skrip ini mengecek MySQL di port 3306, menjalankan `php artisan serve` di port 8000 dan `php artisan schedule:work` di jendela terpisah, lalu membuka beranda `salut_web_admin/index.html`.
-
-Cara manual:
-
-```bash
-cd salut_backend
-php artisan serve --port=8000
-php artisan schedule:work   # di terminal lain
-```
-
-Lalu buka `salut_web_admin/index.html` (beranda / landing page profil sekolah) di browser; tombol **Masuk** membuka `login.html` untuk admin dan guru. Jika alamat backend berbeda, ubah `API_BASE` di `salut_web_admin/js/config.js`.
-
----
-
-### Langkah 3: Menjalankan Aplikasi Mobile (Flutter)
-
-1. Hubungkan perangkat smartphone Android melalui kabel data (dengan mode _USB Debugging_ aktif) atau nyalakan Android Emulator.
-2. Buka terminal baru pada root folder `apps_sekolah`:
-   ```bash
-   flutter pub get
-   ```
-3. Verifikasi kesiapan sistem:
-   ```bash
-   flutter doctor
-   ```
-4. Jalankan aplikasi pada perangkat. Alamat backend ditentukan lewat `--dart-define=API_BASE_URL=...` (tanpa opsi ini: emulator Android memakai `http://10.0.2.2:8000/api`, Web/Windows memakai `http://localhost:8000/api`):
-   ```bash
-   # HP asli lewat kabel USB: teruskan port 8000 laptop ke HP, lalu pakai 127.0.0.1
-   adb reverse tcp:8000 tcp:8000
-   flutter run --dart-define=API_BASE_URL=http://127.0.0.1:8000/api
-
-   # HP asli lewat Wi-Fi yang sama: jalankan backend dengan --host=0.0.0.0, lalu pakai IP laptop
-   flutter run --dart-define=API_BASE_URL=http://<IP-laptop>:8000/api
-   ```
-   `adb` ada di `<Android SDK>/platform-tools`. Jika kabel USB dicabut, jalur `adb reverse` ikut putus dan login dari HP gagal.
-
----
-
-### Langkah 4: Menjalankan Pengujian
-
-```bash
-cd salut_backend && php artisan test      # tes backend; memakai SQLite di memori, TIDAK menyentuh database MySQL
-cd .. && flutter analyze                  # analisis kode Flutter
-flutter test                              # tes widget (splash, lalu login)
-```
-
-Jika konfigurasi sudah di-cache, jalankan `php artisan config:clear` sebelum `php artisan test`.
-
----
-
-### Langkah 5: Build Release dan Pasang ke HP
-
-```bash
-flutter build apk --release --dart-define=API_BASE_URL=http://127.0.0.1:8000/api
-adb install -r build/app/outputs/flutter-apk/app-release.apk
-```
-
-- Hasil build ada di `build/app/outputs/flutter-apk/app-release.apk` (±61 MB pada 16 November 2026; batas proyek 120 MB).
-- `install -r` menimpa aplikasi yang sudah ada **tanpa menghapus data** (sesi login tetap tersimpan). Itu hanya berhasil jika tanda tangan sama; build release saat ini masih memakai kunci debug (`android/app/build.gradle.kts`).
-- Alamat backend **tertanam saat build**. Untuk dipakai tanpa kabel atau di server sungguhan, build ulang dengan `API_BASE_URL` yang sesuai (lihat bagian 10).
-
----
-
-## 🔑 7. Akun Pengujian
+## 🔑 6. Akun Pengujian
 
 Akun berikut dibuat oleh `salut_backend/database/seeders/UserSeeder.php` dan dipakai untuk login dengan **NISN**:
 
@@ -410,7 +199,7 @@ Password ada di seeder dan di `_privat/` pada komputer lokal. Format contohnya a
 
 ---
 
-## 🌐 8. Dokumentasi Ringkas Endpoint REST API
+## 🌐 7. Dokumentasi Ringkas Endpoint REST API
 
 Semua endpoint wajib header `Authorization: Bearer <token>`, kecuali `POST /api/login`. `POST /api/refresh` menerima token yang baru kedaluwarsa dan mengembalikan token baru (web dan Android melakukannya otomatis). Akun nonaktif selalu ditolak. Daftar lengkap: `php artisan route:list --path=api`.
 
@@ -438,83 +227,13 @@ Semua endpoint wajib header `Authorization: Bearer <token>`, kecuali `POST /api/
 | `GET`, `POST`  | `/api/guru/rapor/students`, `.../{id}`     | Guru/Admin         | Melihat dan mengisi rapor (hanya akun siswa) |
 | `GET`, `POST`, `DELETE` | `/api/guru/skills/...`            | Guru/Admin         | Kompetensi siswa (hanya akun siswa/alumni)  |
 
-### Dashboard: `GET /api/admin/stats`
-
-Mengembalikan angka global (`total_siswa`, `total_alumni`, `total_guru`, `prestasi_pending`, `prestasi_approved`, `prestasi_rejected`, `tracer_filled`, `total_kompetensi`), data lama (`siswa_per_jurusan`, `tracer_status`, `top_kampus`, `top_industri`), dan data widget prestasi/kompetensi: `prestasi_status`, `prestasi_per_tingkat`, `prestasi_per_tahun`, `top_siswa`, `prestasi_terbaru`, `rekap_jurusan`, `kompetensi_per_tahun`, `kompetensi_per_level`, `filter_options`.
-
-Filter opsional: `?tahun=2025&tingkat=Nasional&jurusan=RPL`. Filter berlaku untuk widget prestasi; angka global dan rekap jurusan tidak ikut terfilter, dan tren per tahun mengabaikan filter `tahun`. Akses: Admin dan Guru.
-
 ### Penyimpanan Dokumen
 
 Dokumen disimpan di disk privat (`storage/app/private`) dengan struktur `angkatan_{tahun}/nisn_{nisn}/...` dan hanya bisa diunduh lewat endpoint berproteksi JWT. Folder `public/storage` tidak boleh berisi dokumen rahasia.
 
 ---
 
-## 🔔 9. Setup Push Notification (FCM)
-
-**Status saat ini:** kode sudah lengkap, tetapi kredensial Firebase belum dipasang dan pengiriman belum pernah diuji ke Firebase sungguhan. Tanpa kredensial, aplikasi dan backend tetap berjalan, lalu mencatat `[FCM]` di log.
-
-- **Penerima:** `lib/services/fcm_service.dart` mendaftarkan token perangkat ke server.
-- **Pengirim:** `salut_backend/app/Services/FcmService.php` memberi tahu siswa saat `salut:promote-alumni` atau tombol promosi admin mengubah statusnya menjadi alumni.
-
-Langkah mengaktifkan penerima di Android:
-
-1. Buat proyek di [Firebase Console](https://console.firebase.google.com), lalu tambahkan aplikasi Android dengan package name `com.example.apps_sekolah`.
-2. Unduh `google-services.json` ke `android/app/`.
-3. Tambahkan plugin di `android/settings.gradle.kts`, pada blok `plugins`:
-   ```kotlin
-   id("com.google.gms.google-services") version "4.4.2" apply false
-   ```
-4. Tambahkan plugin di `android/app/build.gradle.kts`, pada blok `plugins`:
-   ```kotlin
-   id("com.google.gms.google-services")
-   ```
-5. Jalankan `flutter clean`, lalu `flutter run`. Log `FCM Token: ...` menandakan penerima sudah aktif.
-
-Langkah mengaktifkan pengirim di backend:
-
-1. Di Firebase Console, buka **Project settings > Service accounts**, lalu pilih **Generate new private key**.
-2. Simpan file JSON itu **di luar folder proyek**, karena file ini tidak boleh masuk git.
-3. Tambahkan path-nya ke `salut_backend/.env`:
-   ```env
-   FIREBASE_CREDENTIALS=C:/rahasia/firebase-adminsdk.json
-   ```
-
----
-
-## 🛡️ 10. Panduan Produksi
-
-Sesuaikan `salut_backend/.env` di server:
-
-```env
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=https://api.sekolah.sch.id
-LOG_LEVEL=warning
-DB_USERNAME=salut_app
-DB_PASSWORD=isi-password-yang-kuat
-FILESYSTEM_DISK=local
-CORS_ALLOWED_ORIGINS=https://admin.sekolah.sch.id
-```
-
-Daftar periksa:
-
-- [ ] Buat `APP_KEY` dan `JWT_SECRET` baru khusus server: `php artisan key:generate` dan `php artisan jwt:secret`.
-- [ ] Pakai pengguna database khusus berpassword, bukan `root` tanpa password.
-- [ ] Batasi CORS. Saat `APP_ENV=production`, hanya origin di `CORS_ALLOWED_ORIGINS` yang diizinkan, sehingga web admin harus dibuka dari domain tersebut, bukan dari `file://`.
-- [ ] Jangan jalankan seeder. Buat akun admin asli dan jangan pakai akun uji.
-- [ ] Pakai HTTPS, ubah `API_BASE` di `salut_web_admin/js/config.js`, dan build APK dengan `--dart-define=API_BASE_URL=https://...`.
-- [ ] Ganti kata sandi semua akun uji (lihat bagian 7) dan pastikan `APP_DEBUG=false`.
-- [ ] Jalankan `php artisan storage:link` dan `php artisan config:cache`.
-- [ ] Daftarkan `php artisan schedule:run` tiap menit di cron atau Task Scheduler.
-
-Jika konfigurasi sudah di-cache, jalankan `php artisan config:clear` sebelum `php artisan test`.
-
----
-
-## 📈 11. Milestone & Riwayat Pembaruan
-
-Catatan rinci per sesi ada di `progres.txt`.
+## 📈 8. Milestone & Riwayat Pembaruan
 
 - **Milestone 1**: Instalasi environment, perancangan basis data relasional 8 tabel, dan arsitektur repositori.
 - **Milestone 2**: Pembangunan backend API Laravel, otentikasi JWT, proteksi CORS, dan model data Eloquent.

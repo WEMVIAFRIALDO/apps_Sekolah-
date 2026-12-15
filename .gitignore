@@ -89,3 +89,19 @@ laporan_screenshots/proto_*.png
 # SALUT - Skrip lokal berisi password
 salut_backend/seed_alumni_alt.php
 .playwright-mcp/
+
+# Bahan laporan/skripsi & konfigurasi AI (lokal saja, tidak dipublikasikan)
+/Laporan_*
+/_skrip_laporan/
+/generate_laporan*.py
+/generate_prototype_assets.py
+/generate_updated_realistic_assets.py
+/instalasi_images/
+/instalasi_images_exact/
+/laporan_screenshots/
+/srs_mockup_images/
+/progres.txt
+/AGENTS.md
+/CLAUDE.md
+/.clinerules
+/.claude/
