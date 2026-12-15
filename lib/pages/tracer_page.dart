@@ -103,7 +103,35 @@ class TracerPage extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
+
+                // ── Penanda: sudah pernah mengisi ─────────────────────────
+                if (c.hasFilled.value)
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: Colors.green.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.green.withValues(alpha: 0.5)),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.check_circle_rounded, color: Colors.green),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            'Anda sudah mengisi tracer study'
+                            '${c.terakhirDiisi.value.isNotEmpty ? ' (terakhir diperbarui ${c.terakhirDiisi.value})' : ''}. '
+                            'Isian di bawah adalah jawaban Anda; ubah lalu simpan untuk memperbarui.',
+                            style: TextStyle(fontSize: 13, color: theme.textPrimary),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                const SizedBox(height: 16),
 
                 // ── Section: Status Aktivitas (PILIHAN UTAMA) ────────────
                 _sectionTitle('Status Aktivitas Saat Ini', theme),
@@ -233,7 +261,7 @@ class TracerPage extends StatelessWidget {
     final isDark = theme.isDarkMode.value;
 
     return GestureDetector(
-      onTap: () => c.selectedStatus.value = status,
+      onTap: () => c.pilihStatus(status),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         margin: const EdgeInsets.only(bottom: 10),

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart' show Options;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../controllers/tracer_controller.dart';
 import '../routes/app_routes.dart';
 import '../services/api_service.dart';
 import '../services/auth_service.dart';
@@ -12,20 +13,43 @@ class ProfileController extends GetxController {
   final _auth = AuthService();
 
   // ─── Data Profil (Dimuat dari AuthService & Storage) ────────────────────────
-  var userName = 'Budi Santoso'.obs;
-  var userNisn = '0054321987'.obs;
-  var userEmail = 'budi.santoso@siswa.smkn1liwa.sch.id'.obs;
-  var userPhone = '+62 812-3456-7890'.obs;
+  // Nilai awal "-" lalu diisi dari server; dulu berisi data contoh Budi Santoso untuk SEMUA akun.
+  var userName = '-'.obs;
+  var userNisn = '-'.obs;
+  var userEmail = '-'.obs;
+  var userPhone = '-'.obs;
   var userSchool = 'SMK Negeri 1 Liwa'.obs;
-  var userClass = 'XII TKJ 1'.obs;
-  var userAngkatan = '2024'.obs;
+  var userClass = '-'.obs;
+  var userAngkatan = '-'.obs;
   var userRole = 'Siswa'.obs; // nilai: 'Siswa' atau 'Alumni'
-  var userJoinDate = '15 Juli 2021'.obs;
+  var userJoinDate = '-'.obs;
 
   @override
   void onInit() {
     super.onInit();
-    _loadProfileFromStorage();
+    _loadProfileFromStorage().then((_) => _loadProfileFromServer());
+  }
+
+  /// Data lengkap milik akun yang login: GET /api/profile (email, HP, kelas, angkatan, tanggal daftar)
+  Future<void> _loadProfileFromServer() async {
+    try {
+      final res = await ApiService().get('/profile');
+      final d = Map<String, dynamic>.from(res.data['data'] as Map);
+      String isi(dynamic v) => (v == null || v.toString().trim().isEmpty) ? '-' : v.toString();
+      userName.value     = isi(d['name']);
+      userNisn.value     = isi(d['nisn']);
+      userEmail.value    = isi(d['email']);
+      userPhone.value    = isi(d['phone']);
+      userSchool.value   = isi(d['school']);
+      userClass.value    = isi(d['class']);
+      userAngkatan.value = isi(d['angkatan']);
+      final gabung = TracerController.formatTanggal(d['joined_at']?.toString());
+      userJoinDate.value = gabung.isEmpty ? '-' : gabung;
+      final role = d['role']?.toString().toLowerCase();
+      if (role != null) userRole.value = role == 'alumni' ? 'Alumni' : 'Siswa';
+    } catch (e) {
+      debugPrint('Gagal memuat profil: $e');
+    }
   }
 
   /// Membaca info pengguna dari storage yang disimpan saat login
